@@ -3,9 +3,9 @@ The one big quote of an article - usually the client's own words - set large in 
 ```jsx
 <ArticleLayout>
   …
-  <PullQuote quote="Nie chcieliśmy kolejnego narzędzia. Chcieliśmy zmienić sposób, w jaki pracujemy." role="Dyrektor operacyjny" />
+  <PullQuote quote="Review czekało trzy dni, teraz czeka cztery godziny." author="Imię i nazwisko" role="Rola, firma" />
   …
 </ArticleLayout>
 ```
 
-Keep quotes to one or two sentences; pass them without quotation marks.
+Quote only words someone really said and agreed to publish. Keep quotes to one or two sentences; pass them without quotation marks.

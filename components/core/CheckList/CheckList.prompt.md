@@ -1,7 +1,7 @@
-List with 6px blue square bullets (the global `.list-check` class) - used inside ServiceCard and CooperationCard.
+Short list with square bullets (the global `.list-check` class), also used inside `CooperationCard` and `Step`.
 
 ```jsx
-<CheckList items={['Mapa procesu', 'Baseline metryk']} />
+<CheckList items={['Mapa procesu', 'Pomiar czasu review', 'Lista zmian w kolejności']} highlight={2} />
 ```
 
-Keep items to a few words each.
+Keep items to a few words each. Use `highlight` only when one item really is more important than the rest, and once per view.

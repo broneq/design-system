@@ -1,1 +1,0 @@
-LiveBadge — availability / status / "now". One per view. The dot is a signal, never decoration.

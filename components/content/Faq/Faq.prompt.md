@@ -1,4 +1,4 @@
-Short FAQ for an offer page, usually in a `.bn-cols--split` next to a SectionHeader. Keep it to 3-6 questions a CTO asks before the first call (cost, team time, tools, security, what happens after). One short paragraph per answer.
+Short FAQ next to an offer, usually in a `.bn-cols--split` next to a SectionHeader. Keep it to 3-6 questions a CTO asks before the first call (cost, team time, tools, security, what happens after). One short paragraph per answer.
 
 ```jsx
 <Faq items={[

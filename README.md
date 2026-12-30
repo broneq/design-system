@@ -8,10 +8,10 @@ The system has three layers:
 2. **Materials** - LinkedIn posts, carousels and banner, slide decks, PDF offer. `templates/`, rendered by the `linkedin-graphics` and `presentations` skills.
 3. **Interfaces** - React components and `bn-` classes for websites and apps. `components/`.
 
-The core and the materials follow the 2026-12 audit. The components work and use the new colours, but still carry older details: a typed `//` in Eyebrow and a round dot in LiveBadge. They get their own update. Until then use them as they are, and do not copy those two details into anything new.
+All three layers follow the 2026-12 audit.
 
 ## Brand in one paragraph
-A heavy **Archivo 800** headline that ends with a **square blue period**, a short blue bar above it, and one label opened by two **slanted blocks**. One blue, `#2D5BFF`, on ink, white or as a full background. Geist for reading, JetBrains Mono for labels and code. A portrait on blue and technical drawings instead of stock photos. Everything is left-aligned.
+A heavy **Archivo 800** headline that ends with a **square blue period**, under a label opened by two **slanted blocks**. One blue, `#2D5BFF`, on ink, white or as a full background. Geist for reading, JetBrains Mono for labels and code. A portrait on blue and technical drawings instead of stock photos. Everything is left-aligned.
 
 ## Voice
 - **Language:** Polish by default. First person singular ("Pomagam", "Zaczynam"), the reader is "Ty" or "Wasz zespół". Never "we".
@@ -39,12 +39,12 @@ The tone changes with the situation:
 - Never put blocks, a tagline or an address next to it, and never change its colours or proportions. Examples are on the Logo card in `guidelines/`.
 
 ## Colour
-- **One blue:** `--bn-blue-600` `#2D5BFF` for the bar, the period, backgrounds, buttons and the current step. There is no second accent.
+- **One blue:** `--bn-blue-600` `#2D5BFF` for the blocks, the period, backgrounds, buttons and the current step. There is no second accent.
 - `--bn-blue-400` `#6A8DFF` only for small elements and links on ink. `700` and `800` are hover and press.
 - Blue marks **one thing** in a view: the current step, the important row or the better value.
-- On a blue background the headline period and the current step are ink, and text is white.
+- On a blue background the headline period and the current step are ink, text and the whole logo are white. In code `.bn-blue` does all of it.
 - The ink scale 950 to 50 does everything else. No gradients except the fade at the edge of the portrait.
-- In code use semantic names: `--accent` for marks, `--accent-fill` for surfaces that carry text, `--accent-text` for links and small text. `.bn-dark` flips them. `--signal` is a deprecated alias of the blue, kept for the components.
+- In code use semantic names: `--accent` for marks, `--accent-fill` for surfaces that carry text, `--accent-text` for links and small text. `.bn-dark` and `.bn-blue` flip them. Green and red exist only for messages and field errors.
 
 ## Type
 - **Archivo 800** headlines: letter-spacing -0.032em, word-spacing 0.04em, line-height 0.95 (`--ls-heading`, `--ws-heading`, `--lh-heading`). Archivo 700 for H3 and H4.
@@ -54,9 +54,9 @@ The tone changes with the situation:
 - Slides, 1920px wide: text at least 36px, labels at least 28px.
 
 ## Motifs
-- **Slanted blocks** (`.bn-blocks`) open the main label. Once per graphic, and on every slide of a carousel or a deck. Post layouts without a main label (05 Przed i po, 16 Notatka tekstowa) have none. Not in the footer, not in lists, not as an icon. The label names the kind of content ("Case study", "Ćwiczenie 01") and does not repeat the headline.
-- **Bar** (`.bn-bar`) above a headline that stands alone on the surface, aligned left. In its place always, never moved or recoloured.
-- **Period** closes the logo and headlines. The same square marks the one highlighted row in a list. No round dots.
+- **Slanted blocks** (`.bn-blocks`) open the main label. Once per graphic, on every slide of a carousel or a deck, and above every section of a website or an app. Post layouts without a main label (05 Przed i po, 16 Notatka tekstowa) have none. Not in the footer, not in lists, not as an icon. The label names the kind of content ("Case study", "Ćwiczenie 01") and does not repeat the headline.
+- **Bar** (`.bn-bar`) only above a headline that has no label with blocks above it, aligned left. Today that is LinkedIn post 01 and the email signature. Its thickness is 1/15 of the headline size. Never next to the blocks, never recoloured.
+- **Period** closes the logo and headlines. The same square marks the one highlighted row in a list or a table, and in front of a text it shows a state (`Status`). No round dots; other bullets are grey.
 - **Progress bar** only where there is a sequence: carousel, deck, timeline, process.
 - **Grid** (`.bn-grid`) under a drawing, a process or type alone. Never over a photo.
 - **Numbers 01, 02** only for a real sequence.
@@ -64,7 +64,7 @@ The tone changes with the situation:
 ## Images
 - The portrait (`assets/images/profile.png`) has the brand blue as its background. Put it on blue and do not cut it out.
 - A case study gets a drawing of its process (`assets/images/rysunek-techniczny.png` is an example) or a photo from that project. No stock photos, no illustrated avatar.
-- Icons belong to the components only (Font Awesome solid in `.bn-icon-box`). Materials do not use icons.
+- Icons only do something: menu, close, search, download, external link (`IconButton`). They never decorate cards or headlines, and materials do not use them.
 
 ## Materials
 - **LinkedIn post** 1080x1350, or 1080x1080 for posts with several images: 17 layouts. The footer holds the logo and at most one short note: where the link is, a source or the reading time. No address, no tagline.
@@ -76,9 +76,9 @@ The tone changes with the situation:
 - Texts in the templates are examples. Replace all of them.
 
 ## Interfaces
-- **Themes:** light by default and `.bn-dark`. The same semantic tokens flip. One blue band per page. There is no ready site header, hero, closing section or footer: each project builds its own from the core and sets `--header-h` to the height of its sticky header (`0px` without one).
-- **Layout:** 1312px container, 20-64px fluid side padding, fluid section rhythm (`--section-y` 72→120px, `--section-y-tight` 48→72px, `--section-head-gap` 40→64px between 390px and 1200px), left-aligned. Multi-column content uses `.bn-cols` (`--2`/`--3`/`--4`/`--split`, gap via `--cols-gap`): `--3`/`--4` drop to 2 columns ≤1024px (an odd last `--3` item spans the full row), everything is 1 column ≤768px - never hand-written `grid-template-columns`. `.bn-cols--fixed` keeps a `--3`/`--4` count at 769-1024px for short items (stats, plain cards). `.bn-cols--mobile-reverse` puts the last column first on mobile (e.g. the contact form before the "what happens next" steps). Breakpoints are only 1024px and 768px. A section header with an action beside it goes in `.bn-section-row`; process steps are `li.bn-step` (a one-segment `Segments` bar as the top edge of a `ServiceCard`, lit only on the highlighted step); prev/next links at the end of an article use `nav.bn-post-nav` inside a `.container.bn-article-grid`, so they line up with the prose column (`a.prev`/`a.next` with `.dir` + `.title`). Direct contact links under a column go in `.bn-contact-direct` (Eyebrow, 44px-tall links, LiveBadge). Text only for screen readers uses `.bn-sr-only`. A source line under stats is `p.bn-footnote`; a list under its own Eyebrow gets `ul.bn-fit-list`. Grids use hairlines (1px `--line-default`, 2px `--line-strong` for table tops) rather than shadows.
-- **Radii:** 2px buttons, tags and inputs, 4px cards and images.
+- **Themes:** light by default, `.bn-dark` and `.bn-blue`. The same semantic tokens flip. One blue band per page; its main button is `inverse`. There is no ready site header, hero, closing section or footer: each project builds its own from the core and sets `--header-h` to the height of its sticky header (`0px` without one).
+- **Layout:** 1312px container, 20-64px fluid side padding, fluid section rhythm (`--section-y` 72→120px, `--section-y-tight` 48→72px, `--section-head-gap` 40→64px between 390px and 1200px), left-aligned. Multi-column content uses `.bn-cols` (`--2`/`--3`/`--4`/`--split`, gap via `--cols-gap`): `--3`/`--4` drop to 2 columns ≤1024px (an odd last `--3` item spans the full row), everything is 1 column ≤768px - never hand-written `grid-template-columns`. `.bn-cols--fixed` keeps a `--3`/`--4` count at 769-1024px for short items (stats, plain cards). `.bn-cols--mobile-reverse` puts the last column first on mobile (e.g. the contact form before the "what happens next" steps). Breakpoints are only 1024px and 768px. A section header with an action beside it goes in `.bn-section-row`; process steps are `Steps` with `Step`, blue only on the current one; form fields go in `.bn-field-grid`; prev/next links at the end of an article use `nav.bn-post-nav` inside a `.container.bn-article-grid`, so they line up with the prose column (`a.prev`/`a.next` with `.dir` + `.title`). Direct contact links under a column go in `.bn-contact-direct` (Eyebrow, 44px-tall links, Status). Text only for screen readers uses `.bn-sr-only`. A source line under stats or a table is `p.bn-footnote`. Grids use hairlines (1px `--line-default`, 2px `--line-strong` for table tops) rather than shadows.
+- **Radii:** 2px buttons, tags, inputs and messages, 4px cards and images. There are no others.
 - **Shadows:** none, except `--shadow-pop` for popovers.
 - **Motion:** 150-250ms ease-out, fade-in-up 16px on enter. Respect reduced motion.
 
@@ -90,10 +90,11 @@ The tone changes with the situation:
 - `prefers-reduced-motion` disables animation, transitions and smooth scroll.
 
 ## Components
-Core: Logo, Button, Eyebrow, Tag, TagList, LiveBadge, Segments, Counter, Stat, SectionHeader, PageHeader (`size` lg / md), CheckList.
-Cards: CaseStudyCard, ServiceCard, CooperationCard (engagement formats as a ladder, one `featured`).
-Content: Timeline, TimelineItem, ProblemListItem, TextSeparator, ArticleHeader, ArticleLayout (with `toc`: sticky ArticleToc beside the prose), ArticleToc, ArticleImage, PullQuote, ChallengeBlock, Pagination, Faq.
-Forms: ContactForm.
+Core: Logo, Button, IconButton, Eyebrow, SectionHeader, PageHeader (`size` lg / md), Tag, TagList, CheckList, Stat, Segments, Counter, Status, Message.
+Cards: CooperationCard (engagement formats as a ladder, one `featured`), Steps, Step, CaseStudyCard.
+Content: Timeline, TimelineItem, Table, ArticleHeader, ArticleLayout (with `toc`: sticky ArticleToc beside the prose), ArticleToc, ArticleImage, PullQuote, ChallengeBlock, Pagination, Faq.
+Forms: Field, Checkbox, Radio, ChoiceGroup, ContactForm.
+Not there yet: tabs, dialog, dropdown menu, empty and loading states. They come with the first app that needs them.
 
 ## Files
 - `styles.css` → `tokens/` (fonts, colors, typography, spacing, effects, base, components)

@@ -32,12 +32,13 @@ a{color:var(--accent-text);text-decoration:none;transition:color var(--dur-fast)
 /* Type utilities */
 .bn-display{font-family:var(--font-display);font-weight:800;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);word-spacing:var(--ws-heading);color:var(--fg-default)}
 .bn-lead{font-size:var(--fs-lead);line-height:1.55;color:var(--fg-body)}
-.bn-label{font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted)}
+.bn-label{font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label-lg);text-transform:uppercase;color:var(--fg-muted)}
 .bn-mono{font-family:var(--font-mono)}
 /* Signature motifs */
 .bn-dot{color:var(--accent)}
 .bn-blocks{display:inline-block;width:1.12em;height:1em;vertical-align:-.14em;margin-right:.2em;background:currentColor;clip-path:var(--blocks-clip)}
-.bn-bar{display:block;width:96px;height:11px;background:var(--accent)}
+/* The bar stands above a headline only when there is no blocks label between them. Give it the font-size of that headline: it scales in em */
+.bn-bar{display:block;width:.65em;height:.065em;background:var(--accent)}
 .bn-grid{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:var(--grid-size) var(--grid-size)}
 .bn-grid--sm{background-size:var(--grid-size-sm) var(--grid-size-sm)}
 /* Grid that fades out from the top-right corner - texture for light sections. Set --grid-fade-to when the section background is not --bg-page */
@@ -45,6 +46,8 @@ a{color:var(--accent-text);text-decoration:none;transition:color var(--dur-fast)
 .section--subtle{background-color:var(--bg-subtle);--grid-fade-to:var(--bg-subtle)}
 .list-check{list-style:none;display:flex;flex-direction:column;gap:10px}
 .list-check li{display:flex;gap:12px;align-items:flex-start;color:var(--fg-body)}
-.list-check li::before{content:'';width:6px;height:6px;background:var(--accent);margin-top:.62em;flex-shrink:0}
+.list-check li::before{content:'';width:6px;height:6px;background:var(--fg-muted);margin-top:.62em;flex-shrink:0}
+.list-check li.on{color:var(--fg-default);font-weight:500}
+.list-check li.on::before{background:var(--accent)}
 .fade-in{animation:bnFadeInUp var(--dur-enter) var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

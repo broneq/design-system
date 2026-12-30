@@ -7,7 +7,7 @@
 --fw-semibold:600; /* @kind font */
 --fw-bold:700; /* @kind font */
 --fw-black:800; /* @kind font */
-/* Scale — fluid for display/headings */
+/* Scale - fluid for display/headings */
 --fs-display:clamp(64px,10vw,150px); /* @kind font */
 --fs-h1:clamp(48px,7vw,104px); /* @kind font */
 --fs-h2:clamp(40px,5.2vw,76px); /* @kind font */
@@ -24,6 +24,8 @@
 --ws-heading:0.04em; /* @kind font */
 --ls-title:-0.02em; /* @kind font */
 --ls-label:0.14em; /* @kind font */
+/* Main labels: eyebrow, status, quote author. The tighter spacing also fits metric and form labels */
+--fs-label-lg:16px;--ls-label-lg:0.06em; /* @kind font */
 /* LinkedIn graphics, 1080px wide: four small sizes, nothing below 28px */
 --gfx-fs-lead:40px;--gfx-fs-body:34px;--gfx-fs-label:32px;--gfx-fs-small:28px;
 --gfx-ls-label:0.06em; /* @kind font */

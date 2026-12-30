@@ -1,2 +1,16 @@
-<!-- @dsCard group="Foundations" viewport="760x225" name="Iconography" subtitle="Font Awesome 6.4 solid in a 44px hairline box" -->
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>body{padding:28px}.g{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}.i{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--font-mono);font-size:9px;color:var(--fg-muted);text-align:center}</style></head><body><div class="g"><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-diagram-project"></i></span>diagram-project</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-code-branch"></i></span>code-branch</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-robot"></i></span>robot</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-gauge-high"></i></span>gauge-high</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-people-group"></i></span>people-group</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-route"></i></span>route</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-shield-halved"></i></span>shield-halved</div><div class="i"><span class="bn-icon-box"><i class="fa-solid fa-layer-group"></i></span>layer-group</div></div><p style="font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);margin-top:20px">Icons are functional only, never decorative illustration. Blue on light, blue-400 on dark. Prefer mono labels/numbers over icons.</p></body></html>
+<!-- @dsCard group="Foundations" viewport="860x230" name="Iconography" subtitle="Pięć ikon, każda coś robi" -->
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../_ds_bundle.js"></script>
+<style>body{padding:32px}.lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:12px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stack{display:flex;flex-direction:column;gap:28px}.pad{padding:32px;margin:0 -32px}.flush{margin:-32px}</style>
+</head><body><div id="root"></div><script type="text/babel">
+const NS = window.BroniszewskiDesignSystem_db82bc;
+const { IconButton } = NS;
+const icons = [['menu', 'Menu'], ['close', 'Zamknij'], ['search', 'Szukaj'], ['download', 'Pobierz'], ['external', 'Link zewnętrzny']];
+ReactDOM.createRoot(document.getElementById('root')).render(<div>
+  <div className="row" style={{ gap: 32 }}>{icons.map(([icon, label]) => <div key={icon} className="row"><IconButton icon={icon} label={label} /><span>{label}</span></div>)}</div>
+  <p style={{ marginTop: 24, maxWidth: 640, fontSize: 15 }}>Ikona zastępuje słowo tylko tam, gdzie każdy ją rozpozna. Nie zdobi kart, list ani nagłówków. Linia 1,75 px na siatce 24 px, kolor tekstu, pole 44 px.</p>
+</div>);
+</script></body></html>

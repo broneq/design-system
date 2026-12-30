@@ -2,8 +2,8 @@ Readable timeline row for experience or process phases - wrap rows in `<Timeline
 
 ```jsx
 <Timeline>
-  <TimelineItem label="2024 - teraz" title="Architekt / konsultant AI w SDLC" meta="Niezależnie" description="Wdrożenia AI w procesie wytwarzania." status="Teraz" current />
-  <TimelineItem label="Tydzień 1-2" title="Diagnoza" meta="Warsztat · pomiary" description="Mapa procesu i baseline metryk." status="2 tyg." />
+  <TimelineItem label="Tydzień 1-2" title="Diagnoza" meta="Warsztat · pomiary" description="Mapa procesu i czas każdego etapu." status="Gotowe" />
+  <TimelineItem label="Tydzień 3-8" title="Pilotaż" meta="Jeden zespół" description="Limit wielkości PR i stałe okna na review." status="Teraz" current />
 </Timeline>
 ```
 
