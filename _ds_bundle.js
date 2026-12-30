@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"Logo","sourcePath":"components/core/Logo/Logo.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"b007de27b6fe","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"a8ef412238b2","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/Logo/Logo.jsx":"be0ce2778ce2","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"b8c7c25b73bc","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/ContactForm/ContactForm.jsx":"ce72289c1e4a"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"Logo","sourcePath":"components/core/Logo/Logo.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"561155dc79da","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"bce11d69fe25","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/Logo/Logo.jsx":"63ecd859c8d9","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"7e21a0103b1e","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/ContactForm/ContactForm.jsx":"ce72289c1e4a"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -216,40 +216,65 @@ Object.assign(__ds_scope, { Faq });
 
 // components/content/Pagination/Pagination.jsx
 try { (() => {
+const range = (from, to) => Array.from({
+  length: to - from + 1
+}, (_, i) => from + i);
+// Page numbers around the current one, always with the first and the last; null marks a gap.
+// `edge` is how many numbers stay together at either end, `around` how many neighbours the current page keeps.
+function pages(current, total, edge, around) {
+  if (total <= edge + 2) return range(1, total);
+  if (current <= edge - around) return [...range(1, edge), null, total];
+  if (current > total - edge + around) return [1, null, ...range(total - edge + 1, total)];
+  return [1, null, ...range(current - around, current + around), null, total];
+}
 function Pagination({
   current = 1,
   total = 1,
   onChange,
-  prevLabel = '← Poprzednia',
-  nextLabel = 'Następna →'
+  prevLabel = 'Poprzednia',
+  nextLabel = 'Następna'
 }) {
   if (total <= 1) return null;
   const go = n => onChange && onChange(n);
+  const list = (variant, items) => /*#__PURE__*/React.createElement("ul", {
+    className: 'page-list page-list--' + variant
+  }, items.map((n, i) => n === null ? /*#__PURE__*/React.createElement("li", {
+    key: 'gap' + i,
+    className: "gap",
+    "aria-hidden": "true"
+  }, "\u2026") : /*#__PURE__*/React.createElement("li", {
+    key: n
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "page-num",
+    "aria-label": 'Strona ' + n,
+    "aria-current": n === current ? 'page' : undefined,
+    onClick: () => go(n)
+  }, n))));
   return /*#__PURE__*/React.createElement("nav", {
     className: "bn-pagination",
     "aria-label": "Paginacja"
   }, /*#__PURE__*/React.createElement("button", {
-    className: "nav-link",
-    style: {
-      visibility: current > 1 ? 'visible' : 'hidden'
-    },
+    type: "button",
+    className: 'nav-link' + (current > 1 ? '' : ' is-off'),
+    "aria-label": prevLabel + ' strona',
     onClick: () => go(current - 1)
-  }, prevLabel), /*#__PURE__*/React.createElement("ul", {
-    className: "page-list"
-  }, Array.from({
-    length: total
-  }, (_, i) => i + 1).map(n => /*#__PURE__*/React.createElement("li", {
-    key: n
-  }, /*#__PURE__*/React.createElement("button", {
-    className: 'page-num' + (n === current ? ' active' : ''),
-    onClick: () => go(n)
-  }, String(n).padStart(2, '0'))))), /*#__PURE__*/React.createElement("button", {
-    className: "nav-link",
-    style: {
-      visibility: current < total ? 'visible' : 'hidden'
-    },
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "arr",
+    "aria-hidden": "true"
+  }, "\u2190"), /*#__PURE__*/React.createElement("span", {
+    className: "txt"
+  }, prevLabel)), list('full', pages(current, total, 5, 1)), list('compact', pages(current, total, 3, 0)), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: 'nav-link' + (current < total ? '' : ' is-off'),
+    "aria-label": nextLabel + ' strona',
     onClick: () => go(current + 1)
-  }, nextLabel));
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "txt"
+  }, nextLabel), /*#__PURE__*/React.createElement("span", {
+    className: "arr",
+    "aria-hidden": "true"
+  }, "\u2192")));
 }
 Object.assign(__ds_scope, { Pagination });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/content/Pagination/Pagination.jsx", error: String((e && e.message) || e) }); }
@@ -329,7 +354,8 @@ function Button({
     className: "arr",
     "aria-hidden": "true"
   }, arrow === true ? '→' : arrow));
-  if (as === 'button') return /*#__PURE__*/React.createElement("button", _extends({
+  // A link cannot be disabled, so a disabled Button is always a <button>
+  if (as === 'button' || disabled) return /*#__PURE__*/React.createElement("button", _extends({
     type: type,
     className: cls,
     disabled: disabled,
@@ -527,11 +553,15 @@ Object.assign(__ds_scope, { LiveBadge });
 // components/core/Logo/Logo.jsx
 try { (() => {
 function Logo({
+  href = '/',
+  label = 'Broniszewski, strona główna',
+  white = false,
   onClick
 }) {
   return /*#__PURE__*/React.createElement("a", {
-    className: "bn-logo",
-    href: "/",
+    className: 'bn-logo' + (white ? ' bn-logo--white' : ''),
+    href: href,
+    "aria-label": label,
     onClick: onClick
   }, "Broniszewski", /*#__PURE__*/React.createElement("span", {
     className: "dot"
@@ -577,18 +607,26 @@ function Segments({
   current = 0,
   done,
   labels,
+  label = 'Postęp',
+  stepPrefix = 'Krok',
   className,
   style
 }) {
   const n = count || (labels ? labels.length : 4);
   const doneUntil = done == null ? current : done;
+  const position = `${stepPrefix} ${current + 1} z ${n}`;
+  const name = labels && labels[current];
   return /*#__PURE__*/React.createElement("div", {
-    className: ['bn-segments', className].filter(Boolean).join(' '),
+    className: ['bn-progress', className].filter(Boolean).join(' '),
     style: style,
     role: "progressbar",
+    "aria-label": label,
     "aria-valuemin": 1,
     "aria-valuemax": n,
-    "aria-valuenow": current + 1
+    "aria-valuenow": current + 1,
+    "aria-valuetext": name ? position + ': ' + name : position
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bn-segments"
   }, Array.from({
     length: n
   }, (_, i) => /*#__PURE__*/React.createElement("div", {
@@ -598,7 +636,9 @@ function Segments({
     className: "bar"
   }), labels && labels[i] && /*#__PURE__*/React.createElement("span", {
     className: "lbl"
-  }, labels[i]))));
+  }, labels[i])))), name && /*#__PURE__*/React.createElement("p", {
+    className: "now"
+  }, position, ": ", /*#__PURE__*/React.createElement("b", null, name)));
 }
 function Counter({
   current = 1,

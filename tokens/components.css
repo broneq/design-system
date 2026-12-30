@@ -12,8 +12,9 @@
 .bn-btn--link:hover{color:var(--fg-default)}
 .bn-btn--sm{padding:12px 18px;font-size:12px}
 .bn-btn--block{width:100%}
-
-.bn-btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Disabled: a flat grey that does not react to the pointer */
+.bn-btn[disabled]{background:var(--disabled-fill);border-color:transparent;color:var(--disabled-text);transform:none;cursor:not-allowed}
+.bn-btn--link[disabled]{background:none}
 .bn-btn .arr{font-family:var(--font-sans);letter-spacing:0;font-size:1.15em}
 /* Eyebrow */
 .bn-eyebrow{display:inline-flex;align-items:center;gap:.7em;font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted);line-height:1.3}
@@ -22,7 +23,7 @@
 /* Tag */
 .bn-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1;padding:8px 11px;border:1px solid var(--line-default);border-radius:var(--radius-xs);color:var(--fg-body);background:transparent;white-space:nowrap}
 .bn-tag--filled{background:var(--bg-subtle);border-color:transparent}
-.bn-tag--accent{background:var(--bn-blue-a16);border-color:transparent;color:var(--accent-text)}
+.bn-tag--accent{background:var(--accent-tint);border-color:transparent;color:var(--accent-on-tint)}
 .bn-tag-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 /* Live badge */
 .bn-live{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-body);line-height:1.3}
@@ -31,10 +32,14 @@
 .bn-segments{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;color:var(--fg-default)}
 .bn-segments .bar{display:block;height:3px;border-radius:2px;background:currentColor;opacity:.2}
 .bn-segments .done .bar{opacity:1}
-.bn-segments .current .bar{background:var(--signal);opacity:1}
+.bn-segments .current .bar{background:var(--accent);opacity:1}
 .bn-segments .lbl{display:block;font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-muted);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bn-segments .done .lbl{color:var(--fg-default)}
-.bn-segments .current .lbl{color:var(--signal-text)}
+.bn-segments .current .lbl{color:var(--accent-text)}
+/* On phones the labels do not fit under the bars: one line names the current step instead */
+.bn-progress .now{display:none;margin-top:12px;font-size:16px;line-height:1.4;color:var(--fg-body)}
+.bn-progress .now b{color:var(--fg-default);font-weight:600}
+@media (max-width:768px){.bn-progress .lbl{display:none}.bn-progress .now{display:block}}
 /* Counter 01 / 06 */
 .bn-counter{font-family:var(--font-mono);font-size:14px;color:var(--fg-muted);letter-spacing:.02em}
 .bn-counter b{color:var(--fg-default);font-weight:500}
@@ -271,13 +276,18 @@
 .bn-post-nav .title{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.2;letter-spacing:var(--ls-title);transition:color var(--dur-fast) var(--ease-out)}
 @media (hover:hover){.bn-post-nav a:hover .title{color:var(--accent-text)}}
 @media (max-width:768px){.bn-post-nav{grid-template-columns:minmax(0,1fr)}.bn-post-nav .next{grid-column:1;align-items:flex-start;text-align:left}}
-.bn-pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:48px auto;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.bn-pagination .nav-link{background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--fg-default);cursor:pointer}
-.bn-pagination .nav-link:hover{color:var(--accent-text)}
+.bn-pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:48px auto;font-family:var(--font-mono);font-size:15px}
+.bn-pagination button{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-width:44px;height:44px;border:1px solid transparent;border-radius:var(--radius-xs);background:none;font:inherit;color:var(--fg-muted);cursor:pointer}
+.bn-pagination .nav-link{color:var(--fg-default)}
+.bn-pagination .nav-link.is-off{visibility:hidden}
+.bn-pagination .arr{font-family:var(--font-sans);font-size:18px;line-height:1}
 .bn-pagination .page-list{list-style:none;display:flex;gap:4px;flex:1;justify-content:center}
-.bn-pagination .page-num{min-width:40px;height:40px;border-radius:var(--radius-xs);background:none;border:1px solid transparent;font:inherit;color:var(--fg-muted);cursor:pointer}
-.bn-pagination .page-num:hover{border-color:var(--line-default);color:var(--fg-default)}
-.bn-pagination .page-num.active{background:var(--fg-default);color:var(--bg-page)}
+.bn-pagination .gap{display:grid;place-items:center;min-width:20px;color:var(--fg-muted)}
+.bn-pagination .page-num[aria-current]{background:var(--fg-default);color:var(--bg-page)}
+@media (hover:hover){.bn-pagination .nav-link:hover{color:var(--accent-text)}.bn-pagination .page-num:not([aria-current]):hover{border-color:var(--line-default);color:var(--fg-default)}}
+/* Phones get arrows without words and a shorter list, so any number of pages fits 390px */
+.bn-pagination .page-list--compact{display:none}
+@media (max-width:768px){.bn-pagination{gap:4px}.bn-pagination .txt,.bn-pagination .page-list--full{display:none}.bn-pagination .page-list--compact{display:flex}}
 /* Form */
 .bn-form{display:flex;flex-direction:column;gap:20px}
 .bn-form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -308,7 +318,9 @@ select.bn-input{appearance:none;-webkit-appearance:none;padding-right:48px;backg
 /* Logo */
 .bn-logo{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--fg-default);text-decoration:none;cursor:pointer;white-space:nowrap}
 .bn-logo:hover{color:var(--fg-default)}
-.bn-logo .dot{color:var(--accent)}
+.bn-logo .dot{color:var(--logo-dot)}
+/* On a photo the whole logo is white; .bn-blue does it by itself */
+.bn-logo--white,.bn-logo--white:hover{--logo-dot:var(--bn-white);color:var(--bn-white)}
 
 /* Touch targets - 44px rows on coarse pointers */
-@media (pointer:coarse){.bn-logo,.bn-pagination .nav-link,.bn-btn--link{display:inline-flex;align-items:center;min-height:44px}.bn-pagination .page-num{min-width:44px;height:44px}}
+@media (pointer:coarse){.bn-logo,.bn-btn--link{display:inline-flex;align-items:center;min-height:44px}.bn-btn--sm{min-height:44px}}

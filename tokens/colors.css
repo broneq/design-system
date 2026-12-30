@@ -13,13 +13,30 @@
 --focus-color:var(--bn-blue-600);
 /* Deprecated: the orange signal is gone. The names stay as blue aliases until the components stop using them */
 --signal:var(--accent);--signal-text:var(--accent-text);
---danger-text:var(--bn-danger-600);--success-text:var(--bn-success-600);
+--danger-text:var(--bn-danger-600);--success-text:var(--bn-success-600);--danger-line:var(--bn-danger);--success-line:var(--bn-success);
+--accent-tint:var(--bn-blue-a16);--accent-on-tint:var(--bn-blue-700);
+--disabled-fill:var(--bn-ink-100);--disabled-text:var(--bn-ink-500);
+--logo-dot:var(--accent);
 }
 /* Dark theme — apply .bn-dark (or data-theme="dark") to any section */
 .bn-dark,[data-theme="dark"]{
 --bg-page:var(--bn-ink-900);--bg-subtle:var(--bn-ink-850);--bg-raised:var(--bn-ink-800);--bg-inverse:var(--bn-white);
 --fg-default:#F2F3F5;--fg-body:var(--bn-ink-300);--fg-muted:var(--bn-ink-400);
 --line-default:rgba(255,255,255,0.10);--line-strong:rgba(255,255,255,0.32);--line-input:var(--bn-ink-500);--grid-line:rgba(255,255,255,0.045);
---accent-text:var(--bn-blue-400);--signal-text:var(--accent-text);--focus-color:var(--bn-blue-400);
---danger-text:var(--bn-danger-300);--success-text:var(--bn-success-300);
+--accent:var(--bn-blue-600);--accent-fill:var(--bn-blue-600);--accent-hover:var(--bn-blue-700);--accent-press:var(--bn-blue-800);--accent-text:var(--bn-blue-400);--focus-color:var(--bn-blue-400);
+--danger-text:var(--bn-danger-300);--success-text:var(--bn-success-300);--danger-line:var(--bn-danger);--success-line:var(--bn-success);
+--accent-tint:var(--bn-blue-a16);--accent-on-tint:var(--bn-blue-400);
+--disabled-fill:var(--bn-ink-700);--disabled-text:var(--bn-ink-300);
+--logo-dot:var(--accent);
+}
+/* Blue theme - apply .bn-blue to a full-width band. Text and logo are white; marks, the headline period and the primary button are ink */
+.bn-blue{
+--bg-page:var(--bn-blue-600);--bg-subtle:rgba(15,17,21,0.12);--bg-raised:rgba(15,17,21,0.12);--bg-inverse:var(--bn-white);
+--fg-default:var(--bn-white);--fg-body:var(--bn-white);--fg-muted:var(--bn-white);
+--line-default:rgba(255,255,255,0.28);--line-strong:rgba(255,255,255,0.55);--line-input:rgba(255,255,255,0.75);--grid-line:rgba(255,255,255,0.10);
+--accent:var(--bn-ink-900);--accent-fill:var(--bn-ink-900);--accent-hover:var(--bn-ink-700);--accent-press:var(--bn-ink-950);--accent-text:var(--bn-white);--focus-color:var(--bn-white);
+--danger-text:var(--bn-white);--success-text:var(--bn-white);--danger-line:var(--bn-white);--success-line:var(--bn-white);
+--accent-tint:rgba(15,17,21,0.20);--accent-on-tint:var(--bn-white);
+--disabled-fill:rgba(15,17,21,0.24);--disabled-text:rgba(255,255,255,0.80);
+--logo-dot:var(--bn-white);
 }
