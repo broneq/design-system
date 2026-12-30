@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
  * One readable timeline row: mono period | Archivo title + mono org | description or list | status chip. Renders an <li>; stacks at ≤1024px with the status chip on the period line. Use for experience and process phases.
  */
 export interface TimelineItemProps {
-  /** Period or step label, e.g. "2019–2024" */
+  /** Period or step label, e.g. "2019-2024" */
   label?: string;
   /** Alternative to label: renders "Krok 01" */
   step?: number;

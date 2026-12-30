@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Core" viewport="800x260" name="Segments + Counter" subtitle="Paski postępu + licznik 01/04" -->
+<!-- @dsCard group="Components · Core" viewport="800x300" name="Segments + Counter" subtitle="Pasek postępu · na telefonie tylko bieżący krok · licznik" -->
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../styles.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -8,5 +8,10 @@
 </head><body><div id="root"></div><script type="text/babel">
 const NS = window.BroniszewskiDesignSystem_db82bc;
 const { Segments, Counter } = NS;
-ReactDOM.createRoot(document.getElementById('root')).render(<div className="stack"><div className="row" style={{justifyContent:'space-between'}}><Counter current={2} total={4} /></div><Segments current={1} labels={['Diagnoza','Architektura','Wdrożenie AI','Utrwalenie']} /><div className="bn-dark pad"><Segments current={2} done={2} labels={['Diagnoza','Architektura','Wdrożenie AI','Utrwalenie']} /></div></div>);
+const labels = ['Diagnoza', 'Architektura', 'Wdrożenie', 'Utrwalenie'];
+ReactDOM.createRoot(document.getElementById('root')).render(<div className="stack">
+  <Counter current={2} total={4} />
+  <Segments current={1} label="Etapy pilotażu" labels={labels} />
+  <div className="bn-dark pad"><Segments current={2} label="Etapy na ciemnym tle" labels={labels} /></div>
+</div>);
 </script></body></html>

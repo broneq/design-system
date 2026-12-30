@@ -1,5 +1,5 @@
 /**
- * Proof metric: 2px line-strong top rule, Archivo 800 value (fluid 40–64px), mono uppercase label, optional Geist note. Lay out in .bn-cols.
+ * Proof metric: 2px line-strong top rule, Archivo 800 value (fluid 40-64px), mono uppercase label, optional Geist note. Lay out in .bn-cols.
  */
 export interface StatProps {
   /** The number, with its unit: "3×", "<50 ms", "−35%" */

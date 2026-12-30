@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Core" viewport="600x200" name="CheckList" subtitle="Lista z kwadratowymi punktorami" -->
+<!-- @dsCard group="Components · Core" viewport="600x295" name="CheckList" subtitle="Lista punktów · jeden może być wyróżniony" -->
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../styles.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -8,5 +8,5 @@
 </head><body><div id="root"></div><script type="text/babel">
 const NS = window.BroniszewskiDesignSystem_db82bc;
 const { CheckList } = NS;
-ReactDOM.createRoot(document.getElementById('root')).render(<CheckList items={['Mapa Waszego SDLC w 30 minut','Szybkie zwycięstwa na najbliższy sprint','Czy pilotaż ma sens — szczerze']} />);
+ReactDOM.createRoot(document.getElementById('root')).render(<div className="stack"><CheckList items={['Mapa procesu', 'Pomiar czasu review', 'Lista zmian w kolejności']} /><CheckList items={['Mapa procesu', 'Pomiar czasu review', 'Lista zmian w kolejności']} highlight={2} /></div>);
 </script></body></html>

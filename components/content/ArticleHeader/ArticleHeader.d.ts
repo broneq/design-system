@@ -1,5 +1,5 @@
 /**
- * Compact dark header of a blog post or case study: back link (in the TOC column on desktop), eyebrow, Archivo title, excerpt, mono meta line.
+ * Compact dark header of a blog post or case study: back link (in the TOC column on desktop), label with blocks, Archivo title, excerpt, mono meta line.
  * An optional cover image overlaps the bottom edge of the dark block. A title ending in "." gets the blue period.
  */
 export interface ArticleHeaderProps {

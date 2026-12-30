@@ -1,25 +1,40 @@
 :root{
-/* Ink — neutral scale (cool, slightly blue) */
+/* Ink - neutral scale (cool, slightly blue) */
 --bn-ink-950:#0A0C10;--bn-ink-900:#0F1115;--bn-ink-850:#15181D;--bn-ink-800:#1C2027;--bn-ink-700:#2A2F38;--bn-ink-600:#4B515B;--bn-ink-500:#676D78;--bn-ink-400:#8B919C;--bn-ink-300:#AEB3BD;--bn-ink-200:#C9CDD4;--bn-ink-100:#E4E6EA;--bn-ink-50:#F3F4F6;--bn-white:#FFFFFF;
 /* Blue - one brand blue: 600. 400 only for small elements on dark, 700/800 only for hover and press, 100 for tints */
 --bn-blue-800:#1535B5;--bn-blue-700:#1A41DD;--bn-blue-600:#2D5BFF;--bn-blue-400:#6A8DFF;--bn-blue-100:#E3E9FF;--bn-blue-a16:rgba(45,91,255,0.16);
 /* Status - base hue for borders/icons; -600 for text on light, -300 for text on dark */
 --bn-success:#1FA971;--bn-success-600:#147A52;--bn-success-300:#3DD39A;--bn-danger:#E5484D;--bn-danger-600:#C62F35;--bn-danger-300:#FF7A7E;
-/* Semantic — light theme (default). --accent and --accent-fill are the same brand blue; white text on it has 5.18:1 */
+/* Semantic - light theme (default). --accent and --accent-fill are the same brand blue; white text on it has 5.18:1 */
 --bg-page:var(--bn-white);--bg-subtle:var(--bn-ink-50);--bg-raised:var(--bn-white);--bg-inverse:var(--bn-ink-900);
 --fg-default:var(--bn-ink-900);--fg-body:var(--bn-ink-600);--fg-muted:var(--bn-ink-500);--fg-on-accent:var(--bn-white);
 --line-default:var(--bn-ink-100);--line-strong:var(--bn-ink-900);--line-input:var(--bn-ink-400);--grid-line:rgba(15,17,21,0.06);
 --accent:var(--bn-blue-600);--accent-fill:var(--bn-blue-600);--accent-hover:var(--bn-blue-700);--accent-press:var(--bn-blue-800);--accent-text:var(--bn-blue-600);
 --focus-color:var(--bn-blue-600);
-/* Deprecated: the orange signal is gone. The names stay as blue aliases until the components stop using them */
---signal:var(--accent);--signal-text:var(--accent-text);
---danger-text:var(--bn-danger-600);--success-text:var(--bn-success-600);
+--danger-text:var(--bn-danger-600);--success-text:var(--bn-success-600);--danger-line:var(--bn-danger);--success-line:var(--bn-success);
+--accent-tint:var(--bn-blue-a16);--accent-on-tint:var(--bn-blue-700);
+--disabled-fill:var(--bn-ink-100);--disabled-text:var(--bn-ink-500);--disabled-mark:var(--bn-ink-500);
+--logo-dot:var(--accent);
 }
-/* Dark theme — apply .bn-dark (or data-theme="dark") to any section */
+/* Dark theme - apply .bn-dark (or data-theme="dark") to any section */
 .bn-dark,[data-theme="dark"]{
 --bg-page:var(--bn-ink-900);--bg-subtle:var(--bn-ink-850);--bg-raised:var(--bn-ink-800);--bg-inverse:var(--bn-white);
 --fg-default:#F2F3F5;--fg-body:var(--bn-ink-300);--fg-muted:var(--bn-ink-400);
 --line-default:rgba(255,255,255,0.10);--line-strong:rgba(255,255,255,0.32);--line-input:var(--bn-ink-500);--grid-line:rgba(255,255,255,0.045);
---accent-text:var(--bn-blue-400);--signal-text:var(--accent-text);--focus-color:var(--bn-blue-400);
---danger-text:var(--bn-danger-300);--success-text:var(--bn-success-300);
+--accent:var(--bn-blue-600);--accent-fill:var(--bn-blue-600);--accent-hover:var(--bn-blue-700);--accent-press:var(--bn-blue-800);--accent-text:var(--bn-blue-400);--focus-color:var(--bn-blue-400);
+--danger-text:var(--bn-danger-300);--success-text:var(--bn-success-300);--danger-line:var(--bn-danger);--success-line:var(--bn-success);
+--accent-tint:var(--bn-blue-a16);--accent-on-tint:var(--bn-blue-400);
+--disabled-fill:var(--bn-ink-700);--disabled-text:var(--bn-ink-300);--disabled-mark:var(--bn-ink-500);
+--logo-dot:var(--accent);
+}
+/* Blue theme - apply .bn-blue to a full-width band. Text and logo are white; marks, the headline period and the primary button are ink */
+.bn-blue{
+--bg-page:var(--bn-blue-600);--bg-subtle:rgba(15,17,21,0.12);--bg-raised:rgba(15,17,21,0.12);--bg-inverse:var(--bn-white);
+--fg-default:var(--bn-white);--fg-body:var(--bn-white);--fg-muted:var(--bn-white);
+--line-default:rgba(255,255,255,0.28);--line-strong:rgba(255,255,255,0.55);--line-input:rgba(255,255,255,0.75);--grid-line:rgba(255,255,255,0.10);
+--accent:var(--bn-ink-900);--accent-fill:var(--bn-ink-900);--accent-hover:var(--bn-ink-700);--accent-press:var(--bn-ink-950);--accent-text:var(--bn-white);--focus-color:var(--bn-white);
+--danger-text:var(--bn-white);--success-text:var(--bn-white);--danger-line:var(--bn-white);--success-line:var(--bn-white);
+--accent-tint:rgba(15,17,21,0.20);--accent-on-tint:var(--bn-white);
+--disabled-fill:rgba(15,17,21,0.24);--disabled-text:rgba(255,255,255,0.80);--disabled-mark:rgba(15,17,21,0.45);
+--logo-dot:var(--bn-white);
 }

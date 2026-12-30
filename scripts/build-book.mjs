@@ -15,7 +15,7 @@ const TARGET = 'index.html';
 const SECTIONS = [
   ['Rdzeń', {
     Brand: ['Logo', 'Motywy', 'Zdjęcia', 'Favicon'],
-    Colors: ['Niebieski', 'Ink scale', 'Semantic · light / dark'],
+    Colors: ['Niebieski', 'Ink scale', 'Semantic'],
     Type: ['Kroje', 'Skala', 'Nagłówek z etykietą'],
   }],
   ['Materiały', {
@@ -23,11 +23,11 @@ const SECTIONS = [
     Guidelines: ['LinkedIn', 'LinkedIn · karuzela', 'Podpis e-mail'],
   }],
   ['Interfejsy', {
-    Foundations: ['Spacing scale', 'Radii + grid', 'States + motion', 'Iconography'],
-    'Components · Core': ['Logo', 'Button', 'Eyebrow', 'SectionHeader', 'PageHeader', 'Tag + TagList', 'CheckList', 'Stat', 'Segments + Counter', 'LiveBadge'],
-    'Components · Cards': ['ServiceCard', 'CooperationCard', 'CaseStudyCard'],
-    'Components · Content': ['ArticleHeader', 'ArticleLayout', 'ArticleToc', 'ArticleImage', 'PullQuote', 'ChallengeBlock', 'ProblemListItem + TextSeparator', 'Timeline + TimelineItem', 'Faq', 'Pagination'],
-    'Components · Forms': ['ContactForm'],
+    Foundations: ['Spacing scale', 'Radii', 'States + motion', 'Iconography'],
+    'Components · Core': ['Logo', 'Button', 'Eyebrow', 'SectionHeader', 'PageHeader', 'Tag + TagList', 'CheckList', 'Stat', 'Segments + Counter', 'Status', 'Message', 'IconButton'],
+    'Components · Cards': ['CooperationCard', 'Step', 'CaseStudyCard'],
+    'Components · Content': ['ArticleHeader', 'ArticleLayout', 'ArticleToc', 'ArticleImage', 'PullQuote', 'ChallengeBlock', 'Table', 'Timeline + TimelineItem', 'Faq', 'Pagination'],
+    'Components · Forms': ['Field', 'Checkbox + Radio', 'ContactForm'],
   }],
 ];
 
@@ -109,15 +109,16 @@ body{margin:0;background:var(--bg-page);color:var(--fg-default);font-family:var(
 .open:hover{text-decoration:underline}
 .stage{flex:1;padding:40px 48px 64px}
 .stage--template{position:relative;padding:0;overflow:hidden;background:#E7E8EB}
-.frame{position:relative;overflow:hidden;border:1px solid var(--line-default);border-radius:var(--radius-md);background:#fff}
+.frame{position:relative;overflow:hidden;border:1px solid var(--line-default);border-radius:var(--radius-sm);background:#fff}
 .frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
 .stage--template iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
 .prose{max-width:760px;font-size:16px;line-height:1.65;color:var(--fg-body)}
 .prose h1{display:none}
 .prose h2{font-family:var(--font-display);font-weight:var(--fw-bold);font-size:24px;letter-spacing:-.02em;line-height:1.2;color:var(--fg-default);margin:48px 0 16px}
 .prose h2:first-of-type{margin-top:32px}
-.prose p,.prose ul{margin:0 0 14px}
+.prose p,.prose ul,.prose ol{margin:0 0 14px}
 .prose ul{padding-left:20px;list-style:square}
+.prose ol{padding-left:26px}
 .prose li{margin:8px 0}
 .prose li::marker{color:var(--accent)}
 .prose strong{color:var(--fg-default)}
@@ -143,14 +144,14 @@ body{margin:0;background:var(--bg-page);color:var(--fg-default);font-family:var(
 <div class="book">
 <aside class="side">
   <div class="side-head">
-    <div><a class="wm" href="#readme">Broniszewski<span>.</span></a><p class="bn-eyebrow"><span class="pre">//</span><span>Design system v2</span></p></div>
+    <div><a class="wm" href="#readme">Broniszewski<span>.</span></a><p class="bn-eyebrow"><span class="bn-blocks" aria-hidden="true"></span><span>Design system v2</span></p></div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Spis treści</button>
   </div>
   <nav class="nav" id="nav" aria-label="Design system"></nav>
 </aside>
 <main class="main" id="main">
   <header class="page-head">
-    <div><p class="bn-eyebrow"><span class="pre">//</span><span id="group"></span></p><h1 id="title"></h1><p id="subtitle"></p></div>
+    <div><p class="bn-eyebrow"><span class="bn-blocks" aria-hidden="true"></span><span id="group"></span></p><h1 id="title"></h1><p id="subtitle"></p></div>
     <a class="open" id="open" target="_blank" rel="noopener">Otwórz osobno ↗</a>
   </header>
   <div class="stage" id="stage"></div>

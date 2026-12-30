@@ -1,7 +1,6 @@
 :root{
 --shadow-pop:0 20px 60px rgba(0,0,0,0.35);
 --focus-width:2px;--focus-offset:2px; /* focus = solid outline in --focus-color (>=3:1 on every surface) */
---glow-signal:0 0 0 4px rgba(45,91,255,0.22);
 /* The two slanted blocks that open the main label. One polygon, so it stays a vector in PDF */
 --blocks-clip:polygon(26.79% 0,58.93% 0,32.14% 100%,41.07% 100%,67.86% 0,100% 0,73.21% 100%,0 100%); /* @kind other */
 --ease-out:cubic-bezier(0.22,0.61,0.36,1); /* @kind other */
@@ -10,4 +9,3 @@
 --dur-enter:600ms; /* @kind other */
 }
 @keyframes bnFadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes bnPulse{0%,100%{box-shadow:0 0 0 4px rgba(45,91,255,0.22)}50%{box-shadow:0 0 0 7px rgba(45,91,255,0.08)}}

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Forms" viewport="700x1000" name="ContactForm" subtitle="Formularz kontaktowy · błędy walidacji" -->
+<!-- @dsCard group="Components · Forms" viewport="800x840" name="ContactForm" subtitle="Formularz kontaktowy · nieudana wysyłka" -->
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../styles.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -8,7 +8,16 @@
 </head><body><div id="root"></div><script type="text/babel">
 const NS = window.BroniszewskiDesignSystem_db82bc;
 const { ContactForm } = NS;
-ReactDOM.createRoot(document.getElementById('root')).render(<ContactForm privacyHref="#" />);
-// Show the error state: submit the empty form once rendered
-setTimeout(() => { document.querySelector('.bn-form button[type=submit]').click(); document.activeElement.blur(); }, 300);
+// The card shows a failed submission: the form is filled in and onSubmit rejects.
+const fail = () => new Promise((_, reject) => setTimeout(reject, 600, new Error('Przykład nieudanej wysyłki')));
+ReactDOM.createRoot(document.getElementById('root')).render(<ContactForm privacyHref="#" contactEmail="adres@example.com" onSubmit={fail} />);
+const SAMPLE = { name: 'Imię i nazwisko', company: 'Firma', email: 'nazwa@firma.pl', team: '10-30 osób', description: 'Review trwa kilka dni.' };
+setTimeout(() => {
+  for (const [id, value] of Object.entries(SAMPLE)) {
+    const el = document.getElementById('cf-' + id);
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, value);
+    el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+  }
+  setTimeout(() => document.querySelector('.bn-form [type=submit]').click(), 50);
+}, 300);
 </script></body></html>
