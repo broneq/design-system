@@ -1,2 +1,26 @@
-<!-- @dsCard group="Brand" viewport="760x260" name="Wordmark" subtitle="Archivo 800 + blue period" -->
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>body{padding:28px}.lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}.v{font-family:var(--font-mono);font-size:11px;color:var(--fg-muted)}.n{font-size:13px;font-weight:600;color:var(--fg-default);margin-top:8px}body{padding:0}</style></head><body><div style="display:grid;grid-template-columns:1fr 1fr"><div style="padding:48px;display:grid;place-items:center"><span class="bn-logo" style="font-size:48px">Broniszewski<span class="dot">.</span></span></div><div class="bn-dark" style="padding:48px;display:grid;place-items:center"><span class="bn-logo" style="font-size:48px">Broniszewski<span class="dot">.</span></span></div></div><div style="padding:20px 28px;background:var(--accent);display:flex;justify-content:space-between;align-items:center"><span class="bn-logo" style="font-size:28px;color:#fff">Broniszewski<span style="color:var(--bn-ink-900)">.</span></span><span class="v" style="color:#fff">On blue the period turns ink</span></div></body></html>
+<!-- @dsCard group="Brand" viewport="900x1160" name="Logo" subtitle="Wersje, pole ochronne, minimalny rozmiar, błędy" -->
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>
+body{padding:28px}h4{font-size:16px;margin:32px 0 12px}p{font-size:14px;line-height:1.5}img{display:block}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.t{height:132px;display:grid;place-items:center;border-radius:2px}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c3 .t{height:104px;border:1px solid var(--line-default);margin-bottom:8px}
+.w{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.02em;color:var(--fg-default);white-space:nowrap}.w b{color:var(--accent)}
+.cs{position:relative;padding:44px;border:1px dashed var(--accent)}.cs::after{content:'';position:absolute;inset:44px;outline:1px solid var(--bn-blue-400)}.cs i{position:absolute;width:44px;height:44px;background:var(--bn-blue-100);display:grid;place-items:center;font:800 44px/44px var(--font-display);color:var(--accent)}
+.s{display:flex;align-items:flex-end;gap:36px}.s div{display:grid;gap:10px;justify-items:start}
+.v{font-family:var(--font-mono);font-size:12px;color:var(--fg-muted)}
+</style></head><body>
+<div class="g">
+<div class="t" style="box-shadow:inset 0 0 0 1px var(--line-default)"><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:38px;width:auto;"></div>
+<div class="t" style="background:var(--bn-ink-900)"><img src="../assets/logo/wordmark-on-dark.svg" alt="" style="height:38px;width:auto;"></div>
+<div class="t" style="background:var(--accent)"><img src="../assets/logo/wordmark-white.svg" alt="" style="height:38px;width:auto;"></div>
+<div class="t" style="background:var(--bn-ink-100)"><img src="../assets/logo/wordmark-black.svg" alt="" style="height:38px;width:auto;"></div>
+</div>
+<p style="margin-top:12px">Na jasnym i ciemnym tle kropka jest niebieska. Na niebieskim i na zdjęciu całe logo jest białe. Czarna wersja służy do druku w jednym kolorze.</p>
+<h4>Pole ochronne: wysokość litery B z każdej strony</h4>
+<div style="display:grid;place-items:center"><div class="cs"><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:47.2px;width:auto;"><i style="left:0;top:0">B</i><i style="right:0;top:0">B</i><i style="left:0;bottom:0">B</i><i style="right:0;bottom:0">B</i></div></div>
+<h4>Najmniejszy rozmiar: tekst 16 px. Mniej miejsca to skrót „B.”</h4>
+<div class="s"><div><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:36px;width:auto;"><span class="v">wysokość 36 px</span></div><div><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:11.8px;width:auto;"><span class="v">tekst 16 px, litera B 11 px</span></div><div><img src="../assets/logo/mark-on-light.svg" alt="" style="height:36px;width:auto;"><span class="v">skrót</span></div><div><img src="../assets/favicon/favicon.svg" width="36" height="36" alt=""><span class="v">ikona</span></div></div>
+<h4>Czego nie robić</h4>
+<div class="g c3"><div><div class="t"><span class="w" style="color:#1A41DD">Broniszewski<b style="color:var(--bn-ink-900)">.</b></span></div><p>Zmiana koloru</p></div><div><div class="t"><span class="w"><span class="bn-blocks" style="color:var(--accent)"></span>Broniszewski<b>.</b></span></div><p>Bloki przy logo</p></div><div><div class="t"><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:22px;width:auto;transform:scaleY(1.7)"></div><p>Rozciąganie</p></div><div><div class="t"><span class="w">Broniszewski</span></div><p>Brak kropki</p></div><div><div class="t"><span style="background:#8B919C;padding:14px 18px"><img src="../assets/logo/wordmark-on-light.svg" alt="" style="height:22px;width:auto;display:block"></span></div><p>Za mały kontrast</p></div><div><div class="t"><span class="w" style="color:transparent;-webkit-text-stroke:1px var(--bn-ink-900)">Broniszewski.</span></div><p>Obrys albo cień</p></div></div>
+<h4>Pliki</h4>
+<p><span class="v">assets/logo/wordmark-*.svg, .pdf, .png</span> i <span class="v">mark-*</span> w wersjach on-light, on-dark, white, black. Litery są zamienione na krzywe, więc nie trzeba instalować kroju. W kodzie strony używaj komponentu Logo.</p>
+</body></html>
