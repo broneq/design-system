@@ -1,10 +1,10 @@
 /**
- * Segmented progress bar (3px bars, 8px gap). Done = full ink, current = orange signal, rest = 20%. Optional mono labels under each bar. Used on slides, carousels, process steps and the hero.
+ * Segmented progress bar (3px bars, 8px gap). Done = full ink, current = blue, rest = 20%. Optional mono labels under each bar. Used on slides, carousels, process steps and the hero.
  */
 export interface SegmentsProps {
   /** Number of segments (defaults to labels.length) */
   count?: number;
-  /** 0-based index of the current (orange) segment */
+  /** 0-based index of the current (blue) segment */
   current?: number;
   /** Segments before this index render as done; defaults to current */
   done?: number;

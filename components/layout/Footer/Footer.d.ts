@@ -5,7 +5,7 @@ export interface FooterProps {
   links?: { href: string; label: string }[];
   onNavigate?: (href: string) => void;
   tagline?: string;
-  /** Availability line with orange dot */
+  /** Availability line with a blue dot */
   status?: string;
   linkedin?: string;
   email?: string;

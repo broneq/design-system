@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 /**
- * Dark grid hero: eyebrow, Archivo 800 display title (fluid 64–150px, trailing "." in blue), lead, CTAs, orange LiveBadge; portrait/avatar fills the right 56% and fades into the page.
+ * Dark grid hero: eyebrow, Archivo 800 display title (fluid 64–150px, trailing "." in blue), lead, CTAs, LiveBadge; portrait/avatar fills the right 56% and fades into the page.
  */
 export interface HeroProps {
   eyebrow?: string;

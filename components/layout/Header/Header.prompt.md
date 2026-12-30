@@ -1,4 +1,4 @@
-Site header. Also exports `Logo` (the text wordmark — there is no image logo).
+Site header. Also exports `Logo` (the wordmark as live text; files with outlined letters are in `assets/logo/`).
 
 ```jsx
 <Header current="/case-studies" onNavigate={go} status="Wolne terminy od listopada" email="kontakt@broniszewski.net" linkedin="https://www.linkedin.com/in/…" />
