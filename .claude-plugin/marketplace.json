@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "broniszewski-design",
-      "description": "Applies the Broniszewski. design system in any project and renders on-brand LinkedIn posts, carousels and banners from its templates.",
+      "description": "Applies the Broniszewski. design system in any project and renders on-brand LinkedIn posts, carousels, banners and slide decks from its templates.",
       "source": "./"
     }
   ]

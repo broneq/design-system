@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders LinkedIn graphics from the design system templates with headless Chrome.
+// Renders LinkedIn graphics and slide decks from the design system templates with headless Chrome.
 // No npm dependencies: slides are plain HTML that reuses a template's CSS.
 //
 //   render.mjs layouts <template>              list the template's layouts
@@ -8,7 +8,7 @@
 //
 // slides.html holds one or more top-level slide elements. Each one becomes a PNG
 // (<base>.png, or <base>-01.png... for several); --pdf also writes <base>.pdf,
-// one slide per page, which is what LinkedIn takes for a carousel.
+// one slide per page: what LinkedIn takes for a carousel, and how a deck is sent.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -23,6 +23,7 @@ const TEMPLATES = {
   'linkedin-post-square': { file: 'templates/linkedin-post-square/LinkedinPostSquare.dc.html', width: 1080, height: 1080, pdf: false },
   'linkedin-carousel': { file: 'templates/linkedin-carousel/LinkedinCarousel.dc.html', width: 1080, height: 1350, pdf: true },
   'linkedin-banner': { file: 'templates/linkedin-banner/LinkedinBanner.dc.html', width: 1584, height: 396, pdf: false },
+  slides: { file: 'templates/slides/Slides.dc.html', width: 1920, height: 1080, pdf: true },
 };
 
 const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
