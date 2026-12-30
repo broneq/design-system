@@ -15,13 +15,19 @@
 --fs-h4:22px;
 --fs-lead:clamp(18px,1.5vw,21px); /* @kind font */
 --fs-body:17px;--fs-small:15px;--fs-label:13px;--fs-micro:12px;
---lh-display:0.92; /* @kind font */
---lh-heading:1; /* @kind font */
+--lh-display:0.95; /* @kind font */
+--lh-heading:0.95; /* @kind font */
 --lh-title:1.15; /* @kind font */
 --lh-body:1.6; /* @kind font */
---ls-display:-0.055em; /* @kind font */
---ls-heading:-0.045em; /* @kind font */
+--ls-display:-0.032em; /* @kind font */
+--ls-heading:-0.032em; /* @kind font */
+--ws-heading:0.04em; /* @kind font */
 --ls-title:-0.02em; /* @kind font */
 --ls-label:0.14em; /* @kind font */
+/* LinkedIn graphics, 1080px wide: four small sizes, nothing below 28px */
+--gfx-fs-lead:40px;--gfx-fs-body:34px;--gfx-fs-label:32px;--gfx-fs-small:28px;
+--gfx-ls-label:0.06em; /* @kind font */
+/* Slides, 1920px wide: text 36px (18 pt), labels 28px (14 pt) */
+--slide-fs-text:36px;--slide-fs-label:28px;
 --display-inset:-0.045em; /* @kind font */ /* pulls Archivo 800 display titles left by the round-capital side bearing so the ink lines up with text below */
 }

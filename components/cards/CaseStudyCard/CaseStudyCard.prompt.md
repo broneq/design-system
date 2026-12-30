@@ -1,7 +1,7 @@
 Clickable case-study / blog post preview; lives in `.bn-cols--3` (2 columns ≤1024px with a lone last card laid out horizontally, 1 column ≤768px).
 
 ```jsx
-<CaseStudyCard title="Od arkuszy do automatyzacji." excerpt="Osiem lat budowy systemu TMS od podstaw." image="assets/images/tms.png" meta={['Logistyka', '5 min czytania']} href="/case-studies/…" />
+<CaseStudyCard title="Od arkuszy do automatyzacji." excerpt="Osiem lat budowy systemu TMS od podstaw." image="assets/images/rysunek-techniczny.png" meta={['Logistyka', '5 min czytania']} href="/case-studies/…" />
 ```
 
 Inside `.bn-cols` the cards share rows (media, meta, title, excerpt, link) so titles and links line up - give every card in a grid both `meta` and `excerpt`. Keep meta to the sector and reading time; the tech stack belongs in the article's tags.

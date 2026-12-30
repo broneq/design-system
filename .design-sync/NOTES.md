@@ -6,8 +6,7 @@
   with `@dsCard` first lines), so do not run the design-sync converter (`package-build.mjs`) - it
   would replace this layout. Sync = upload tracked repo files 1:1.
 - Before syncing: `npm run check` must report the bundle up to date (`npm run build` otherwise).
-- Verify: serve with `npm run serve`, open every `components/**/*.card.html`, `guidelines/*.html`
-  and `ui_kits/website/index.html`; `window.BroniszewskiDesignSystem_db82bc.__errors` must be empty
+- Verify: serve with `npm run serve`, open every `components/**/*.card.html` and `guidelines/*.html`; `window.BroniszewskiDesignSystem_db82bc.__errors` must be empty
   and no image broken. Check cards at their `@dsCard` viewport (`chrome-devtools-axi emulate --viewport "WxHx1"`; `resize` does not change `innerWidth`) - ArticleToc's collapsible variant
   only shows at <=1024px.
 - Never upload local tooling: `package.json`, `package-lock.json`, `scripts/`, `.githooks/`,

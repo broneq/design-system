@@ -7,77 +7,212 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="Prezentacja / warsztat 16:9" description="Deck 1920×1080: tytuł, rozdział, treść (jasna), proces z paskami postępu, cytat, zamknięcie" -->
-<helmet><script src="./ds-base.js"></script></helmet>
+<!-- @template name="Prezentacja / warsztat 16:9" description="11 slajdów 1920×1080: tytuł, agenda, o mnie, rozdział, treść, ćwiczenie, prompt, przed i po, proces, teza, zamknięcie" -->
+<helmet><script src="./ds-base.js"></script><style>
+/* Slide kit - 1920x1080. Tokens come from ds-base.js. Every slide is <section class="sl sl--<background>" style="--i:<number>;--n:<total>">:
+   the counter and the progress bar both follow from --i and --n.
+   Backgrounds: ink opens, divides and shows code; paper carries content; blue is for the exercise, "o mnie" and the closing. */
+.sl{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--font-sans);font-size:var(--slide-fs-text);line-height:1.4;text-align:left;-webkit-font-smoothing:antialiased}
+.sl *{margin:0;padding:0;box-sizing:border-box}
+.sl ul,.sl ol{list-style:none}
+.sl a{color:inherit;text-decoration:none}
+.sl--ink{--bg:var(--bn-ink-900);background:var(--bg);color:#F2F3F5;--mut:var(--bn-ink-400);--body:#AEB3BD;--mark:var(--bn-blue-400);--dot:var(--bn-blue-600);--line:rgba(255,255,255,.16);--rule:rgba(255,255,255,.32);--on:var(--bn-blue-600);--done:#fff;--off:rgba(255,255,255,.2)}
+.sl--paper{--bg:var(--bn-white);background:var(--bg);color:var(--bn-ink-900);--mut:var(--bn-ink-500);--body:var(--bn-ink-600);--mark:var(--bn-blue-600);--dot:var(--bn-blue-600);--line:var(--bn-ink-100);--rule:var(--bn-ink-900);--on:var(--bn-blue-600);--done:var(--bn-ink-900);--off:var(--bn-ink-100)}
+.sl--blue{--bg:var(--bn-blue-600);background:var(--bg);color:#fff;--mut:#fff;--body:#fff;--mark:#fff;--dot:var(--bn-ink-900);--line:rgba(255,255,255,.35);--rule:rgba(255,255,255,.6);--on:var(--bn-ink-900);--done:#fff;--off:rgba(255,255,255,.3)}
+
+/* Frame: grid (never over a photo), wordmark and counter, progress */
+.sl-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:80px 80px}
+.sl-top{position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center}
+.sl-wm{font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1}
+.sl-wm span{color:var(--bn-blue-600)}
+.sl--blue .sl-wm span{color:#fff}
+.sl-count{font-family:var(--font-mono);font-size:var(--slide-fs-label);line-height:1;color:var(--mut)}
+.sl-count::before{counter-reset:i var(--i);content:counter(i,decimal-leading-zero);color:var(--count,inherit)}
+.sl--paper .sl-count{--count:var(--bn-ink-900)}
+.sl--ink .sl-count{--count:#fff}
+.sl-count::after{counter-reset:n var(--n);content:' / ' counter(n,decimal-leading-zero)}
+.sl-seg{--w:calc((100% + 12px) / var(--n));position:absolute;left:96px;right:96px;bottom:64px;height:8px;background:linear-gradient(90deg,var(--off) calc(100% - 12px),transparent 0) 0 0/var(--w) 100%}
+.sl-seg::before,.sl-seg::after{content:"";position:absolute;top:0;bottom:0;left:0}
+.sl-seg::before{width:calc(var(--w) * (var(--i) - 1) - 12px);background:linear-gradient(90deg,var(--done) calc(100% - 12px),transparent 0) 0 0/calc((100% + 12px) / max(var(--i) - 1,1)) 100%}
+.sl-seg::after{left:calc(var(--w) * (var(--i) - 1));width:calc(var(--w) - 12px);background:var(--on)}
+/* Half-width progress where the full one would run into a photo or a second colour */
+.sl-seg--half{right:1056px}
+
+/* Text */
+.sl-lbl{font-family:var(--font-mono);font-size:var(--slide-fs-label);letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--mut)}
+.sl-lbl .bn-blocks{color:var(--mark)}
+.sl h1,.sl h2,.sl-h{font-family:var(--font-display);font-weight:800;font-size:var(--h,120px);letter-spacing:var(--ls-heading);word-spacing:var(--ws-heading);line-height:var(--lh-heading);color:inherit;margin-top:32px}
+.sl-dot{color:var(--dot)}
+.sl h3{font-family:var(--font-display);font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.15;color:inherit}
+.sl-body{color:var(--body);line-height:1.45}
+.sl-main{position:absolute;left:96px;right:96px;top:210px}
+.sl-main--low{top:auto;bottom:200px}
+.sl-cols{display:grid;grid-template-columns:var(--cols,680px 1fr);gap:var(--gap,120px);align-items:start}
+.sl-list{border-top:3px solid var(--rule)}
+.sl-list li{display:grid;grid-template-columns:var(--key,90px) 1fr;align-items:baseline;padding:36px 0;border-bottom:1px solid var(--line)}
+.sl-list--plain li{display:block}
+.sl-key{font-family:var(--font-mono);font-size:32px;color:var(--mark)}
+.sl-list p{margin-top:8px;color:var(--body)}
+
+/* 03 O mnie */
+.sl-photo{position:absolute;right:0;bottom:0;height:900px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%),linear-gradient(to bottom,transparent 0,#000 8%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 8%),linear-gradient(to bottom,transparent 0,#000 8%);mask-composite:intersect}
+.sl-facts{width:768px;margin-top:52px}
+.sl-facts div{display:grid;grid-template-columns:330px 1fr;align-items:baseline;border-top:1px solid var(--line);padding:22px 0}
+.sl-facts dt{font-family:var(--font-display);font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.sl-facts dd{line-height:1.3}
+
+/* 07 Prompt */
+.sl-code{background:var(--bn-ink-950,#0A0C10);border:1px solid var(--line);border-radius:4px;font-family:var(--font-mono)}
+.sl-code header{padding:26px 40px;border-bottom:1px solid var(--line);font-size:28px;line-height:1.3;color:var(--mut)}
+.sl-code div{padding:36px 40px;line-height:1.62;color:var(--bn-ink-100)}
+.sl-code .k{color:var(--bn-blue-400)}
+
+/* 08 Przed i po */
+.sl-half{position:absolute;top:0;bottom:0;width:960px;padding:0 96px}
+.sl-half--on{left:960px;background:var(--bn-blue-600);color:#fff;--dot:var(--bn-ink-900);--line:rgba(255,255,255,.35)}
+.sl-half h2{margin-top:290px;margin-bottom:70px}
+.sl-half li{font-size:40px;line-height:1.3;padding:30px 0;border-top:1px solid var(--line)}
+.sl-split .sl-count{--mut:#fff}
+
+/* 09 Proces */
+.sl-steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:40px;margin-top:120px}
+.sl-steps li{border-top:8px solid var(--off);padding-top:28px;color:var(--mut)}
+.sl-steps .done{border-color:var(--done);color:inherit}
+.sl-steps .on{border-color:var(--on);color:inherit}
+.sl-steps .sl-lbl{color:inherit}
+.sl-steps .on .sl-lbl{color:var(--mark)}
+.sl-steps p+p{margin-top:16px;line-height:1.35}
+
+/* 11 Zamknięcie */
+.sl-links{display:flex;gap:72px;border-top:1px solid var(--line);margin-top:96px;padding-top:44px}
+</style></helmet>
 <x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
-<section data-label="01 Tytuł" data-screen-label="01 Tytuł" style="position:relative;width:1920px;height:1080px;background:#0F1115;color:#F2F3F5;font-family:'Geist',sans-serif;overflow:hidden">
-<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px"></div></sc-if>
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#3D6BFF">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#8B919C"><b style="color:#fff;font-weight:500">01</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:96px;top:250px">
-<p style="font-family:'JetBrains Mono';font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#8B919C"><span style="color:#6A8DFF">//</span> Warsztat · Moduł 02</p>
-<h1 style="font-family:'Archivo';font-weight:800;font-size:210px;line-height:.86;letter-spacing:-.055em;margin:44px 0 48px;color:#F2F3F5">Code review<br>z agentami<span style="color:#3D6BFF">.</span></h1>
-<p style="font-size:36px;line-height:1.45;color:#AEB3BD;max-width:1100px">Jak włączyć AI w przegląd kodu, żeby skrócić czas do merge bez utraty jakości.</p></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#FF6B3D"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i></div></sc-if>
+<section data-label="01 Tytuł" data-screen-label="01 Tytuł" class="sl sl--ink" style="--i:1;--n:11">
+<div class="sl-grid"></div>
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Warsztat · Moduł 02</p>
+<h1 style="--h:200px">Code review<br>z&nbsp;agentami<span class="sl-dot">.</span></h1>
+<p class="sl-body" style="max-width:1100px;margin-top:48px;font-size:40px">Jak włączyć AI w&nbsp;przegląd kodu, żeby skrócić czas do merge bez utraty jakości.</p>
+</div>
+<i class="sl-seg"></i>
 </section>
-<section data-label="02 Rozdział" data-screen-label="02 Rozdział" style="position:relative;width:1920px;height:1080px;background:#3D6BFF;color:#fff;font-family:'Geist',sans-serif;overflow:hidden">
-<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:80px 80px"></div></sc-if>
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#0F1115">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#fff"><b style="font-weight:500">02</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:96px;bottom:200px">
-<p style="font-family:'JetBrains Mono';font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:#fff">01 / Rozdział</p>
-<h2 style="font-family:'Archivo';font-weight:800;font-size:180px;line-height:.88;letter-spacing:-.055em;margin-top:36px;color:#fff">Gdzie zespół<br>traci czas<span style="color:#0F1115">.</span></h2></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#0F1115"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.3)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.3)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.3)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.3)"></i></div></sc-if>
+<section data-label="02 Agenda" data-screen-label="02 Agenda" class="sl sl--paper" style="--i:2;--n:11">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main sl-cols" style="--cols:584px 1fr">
+<div><p class="sl-lbl"><span class="bn-blocks"></span> Agenda</p>
+<h2>Plan<br>na dziś<span class="sl-dot">.</span></h2></div>
+<ul class="sl-list" style="--key:200px">
+<li><span class="sl-key">09:00</span><div><h3>Gdzie zespół traci czas</h3></div></li>
+<li><span class="sl-key">10:15</span><div><h3>Jeden prompt dla całego zespołu</h3></div></li>
+<li><span class="sl-key">11:00</span><div><h3>Ćwiczenie na Waszym repo</h3></div></li>
+<li><span class="sl-key">12:30</span><div><h3>Co wdrażamy od poniedziałku</h3></div></li>
+</ul>
+</div>
+<i class="sl-seg"></i>
 </section>
-<section data-label="03 Treść" data-screen-label="03 Treść" style="position:relative;width:1920px;height:1080px;background:#fff;color:#0F1115;font-family:'Geist',sans-serif;overflow:hidden">
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#3D6BFF">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#676D78"><b style="color:#0F1115;font-weight:500">03</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:96px;top:210px;display:grid;grid-template-columns:680px 1fr;gap:120px">
-<div><p style="font-family:'JetBrains Mono';font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#676D78"><span style="color:#2D5BFF">//</span> Diagnoza</p>
-<h2 style="font-family:'Archivo';font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.05em;margin-top:32px">Trzy wąskie gardła<span style="color:#3D6BFF">.</span></h2><p style="font-family:'Archivo';font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-.04em;color:#8B919C;margin-top:28px">Żadne nie jest w edytorze.</p></div>
-<div style="border-top:3px solid #0F1115">
-<div style="display:grid;grid-template-columns:90px 1fr;padding:36px 0;border-bottom:1px solid #E4E6EA"><span style="font-family:'JetBrains Mono';font-size:26px;color:#2D5BFF;padding-top:6px">01</span><div><h3 style="font-family:'Archivo';font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1">Kolejka do review</h3><p style="font-size:28px;line-height:1.45;color:#4B515B;margin-top:10px">PR czeka średnio 2 dni na pierwszego recenzenta.</p></div></div>
-<div style="display:grid;grid-template-columns:90px 1fr;padding:36px 0;border-bottom:1px solid #E4E6EA"><span style="font-family:'JetBrains Mono';font-size:26px;color:#2D5BFF;padding-top:6px">02</span><div><h3 style="font-family:'Archivo';font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1">Niejasne wymagania</h3><p style="font-size:28px;line-height:1.45;color:#4B515B;margin-top:10px">Połowa poprawek wynika z tego, co nie trafiło do ticketu.</p></div></div>
-<div style="display:grid;grid-template-columns:90px 1fr;padding:36px 0;border-bottom:1px solid #E4E6EA"><span style="font-family:'JetBrains Mono';font-size:26px;color:#2D5BFF;padding-top:6px">03</span><div><h3 style="font-family:'Archivo';font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1">Ręczne testy regresji</h3><p style="font-size:28px;line-height:1.45;color:#4B515B;margin-top:10px">Release blokowany przez te same scenariusze co sprint.</p></div></div>
+<section data-label="03 O mnie" data-screen-label="03 O mnie" class="sl sl--blue" style="--i:3;--n:11">
+<img class="sl-photo" src="img/profile.jpg" alt="">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Architekt oprogramowania</p>
+<h2 style="--h:112px">Przemysław<br>Broniszewski<span class="sl-dot">.</span></h2>
+<dl class="sl-facts">
+<div><dt>20+ lat</dt><dd>w&nbsp;IT, od kodu po architekturę</dd></div>
+<div><dt>45 <span style="font-family:var(--font-mono);font-weight:400">→</span> &lt;10 min</dt><dd>czas pipeline przed zmianą i&nbsp;po niej</dd></div>
+<div><dt>500+</dt><dd>wdrożeń CMS</dd></div>
+</dl>
+</div>
+<i class="sl-seg sl-seg--half"></i>
+</section>
+<section data-label="04 Rozdział" data-screen-label="04 Rozdział" class="sl sl--ink" style="--i:4;--n:11">
+<div class="sl-grid"></div>
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main sl-main--low">
+<p class="sl-lbl"><span class="bn-blocks"></span> Rozdział 01</p>
+<h2 style="--h:180px">Gdzie zespół<br>traci czas<span class="sl-dot">.</span></h2>
+</div>
+<i class="sl-seg"></i>
+</section>
+<section data-label="05 Treść" data-screen-label="05 Treść" class="sl sl--paper" style="--i:5;--n:11">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main sl-cols">
+<div><p class="sl-lbl"><span class="bn-blocks"></span> Diagnoza</p>
+<h2 style="--h:104px">Trzy wąskie gardła<span class="sl-dot">.</span></h2></div>
+<ul class="sl-list sl-list--plain">
+<li><div><h3>Kolejka do review</h3><p>PR czeka średnio 2&nbsp;dni na pierwszego recenzenta.</p></div></li>
+<li><div><h3>Niejasne wymagania</h3><p>Połowa poprawek wynika z&nbsp;tego, co nie trafiło do ticketu.</p></div></li>
+<li><div><h3>Ręczne testy regresji</h3><p>Te same scenariusze blokują wydanie w&nbsp;każdym sprincie.</p></div></li>
+</ul>
+</div>
+<i class="sl-seg"></i>
+</section>
+<section data-label="06 Ćwiczenie" data-screen-label="06 Ćwiczenie" class="sl sl--blue" style="--i:6;--n:11">
+<div class="sl-grid"></div>
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Ćwiczenie 01</p>
+<p class="sl-h" style="--h:340px;margin-left:-16px;white-space:nowrap">20 min</p>
+<h2 style="--h:72px;margin-top:76px">Opiszcie zadanie dla agenta<span class="sl-dot">.</span></h2>
+<p style="font-size:40px;margin-top:20px">W&nbsp;parach. Jeden plik, jedno zadanie, jasne kryterium odbioru.</p>
+</div>
+<i class="sl-seg"></i>
+</section>
+<section data-label="07 Prompt" data-screen-label="07 Prompt" class="sl sl--ink" style="--i:7;--n:11">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main sl-cols" style="--cols:584px 1fr;--gap:80px">
+<div><p class="sl-lbl"><span class="bn-blocks"></span> Prompt</p>
+<h2 style="--h:104px">Prompt<br>do review<span class="sl-dot">.</span></h2>
+<p class="sl-body" style="margin-top:32px">Leży w&nbsp;repo, więc cały zespół używa tej samej wersji.</p></div>
+<div class="sl-code"><header>review-prompt.md</header><div>
+<p class="k"># Kontekst</p><p>Diff dotyczy modułu płatności.</p>
+<p class="k"># Sprawdź</p><p>- czy zmiana ma test</p><p>- czy nazwy mówią, co robią</p><p>- czy błąd da się odtworzyć</p>
+<p class="k"># Format</p><p>Maksymalnie 5 uwag, od najważniejszej.</p>
 </div></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#0F1115"></i><i style="height:4px;border-radius:2px;background:#0F1115"></i><i style="height:4px;border-radius:2px;background:#FF6B3D"></i><i style="height:4px;border-radius:2px;background:#E4E6EA"></i><i style="height:4px;border-radius:2px;background:#E4E6EA"></i><i style="height:4px;border-radius:2px;background:#E4E6EA"></i></div></sc-if>
+</div>
+<i class="sl-seg"></i>
 </section>
-<section data-label="04 Proces" data-screen-label="04 Proces" style="position:relative;width:1920px;height:1080px;background:#0F1115;color:#F2F3F5;font-family:'Geist',sans-serif;overflow:hidden">
-<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px"></div></sc-if>
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#3D6BFF">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#8B919C"><b style="color:#fff;font-weight:500">04</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:96px;top:210px">
-<p style="font-family:'JetBrains Mono';font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#8B919C"><span style="color:#6A8DFF">//</span> Proces</p>
-<h2 style="font-family:'Archivo';font-weight:800;font-size:120px;line-height:.9;letter-spacing:-.05em;margin-top:32px;color:#F2F3F5">Cztery kroki<span style="color:#3D6BFF">.</span></h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:120px">
-<div><i style="display:block;height:5px;border-radius:2px;background:#fff"></i><p style="font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:24px">01 · Diagnoza</p><p style="font-size:28px;line-height:1.4;color:#AEB3BD;margin-top:16px">Mapa drogi od ticketu do produkcji.</p></div>
-<div><i style="display:block;height:5px;border-radius:2px;background:#fff"></i><p style="font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:24px">02 · Architektura</p><p style="font-size:28px;line-height:1.4;color:#AEB3BD;margin-top:16px">Rola AI, guardraile, narzędzia.</p></div>
-<div><i style="display:block;height:5px;border-radius:2px;background:#FF6B3D"></i><p style="font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#FF6B3D;margin-top:24px">03 · Wdrożenie AI</p><p style="font-size:28px;line-height:1.4;color:#F2F3F5;margin-top:16px">Pilotaż na jednym zespole, 6 tygodni.</p></div>
-<div><i style="display:block;height:5px;border-radius:2px;background:rgba(255,255,255,.2)"></i><p style="font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#8B919C;margin-top:24px">04 · Utrwalenie</p><p style="font-size:28px;line-height:1.4;color:#8B919C;margin-top:16px">Playbook, metryki, ownership.</p></div>
-</div></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#FF6B3D"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i></div></sc-if>
+<section data-label="08 Przed i po" data-screen-label="08 Przed i po" class="sl sl--ink sl-split" style="--i:8;--n:11">
+<div class="sl-half"><h2 style="--h:150px">Przed<span class="sl-dot">.</span></h2><ul><li>Review czeka trzy dni</li><li>Testy ręczne przed każdym wydaniem</li><li>Wiedza w&nbsp;głowie jednej osoby</li></ul></div>
+<div class="sl-half sl-half--on"><h2 style="--h:150px">Po<span class="sl-dot">.</span></h2><ul><li>Review w&nbsp;cztery godziny</li><li>Testy w&nbsp;pipeline, przy każdym PR</li><li>Decyzje zapisane w&nbsp;ADR</li></ul></div>
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main"><p class="sl-lbl"><span class="bn-blocks"></span> Przed i&nbsp;po</p></div>
+<i class="sl-seg sl-seg--half"></i>
 </section>
-<section data-label="05 Teza" data-screen-label="05 Teza" style="position:relative;width:1920px;height:1080px;background:#0F1115;color:#F2F3F5;font-family:'Geist',sans-serif;overflow:hidden">
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#3D6BFF">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#8B919C"><b style="color:#fff;font-weight:500">05</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:240px;top:260px">
-<p style="font-family:'JetBrains Mono';font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#8B919C"><span style="color:#6A8DFF">//</span> Teza</p>
-<p style="font-family:'Archivo';font-weight:800;font-size:128px;line-height:.95;letter-spacing:-.05em;margin-top:40px">AI nie przyspieszy zespołu, który nie wie, gdzie traci czas<span style="color:#3D6BFF">.</span></p>
-<p style="display:flex;gap:16px;align-items:center;font-family:'JetBrains Mono';font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#AEB3BD;margin-top:56px"><i style="width:12px;height:12px;border-radius:50%;background:#FF6B3D;box-shadow:0 0 0 6px rgba(255,107,61,.22)"></i>Wniosek z 12 zespołów</p></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#FF6B3D"></i><i style="height:4px;border-radius:2px;background:rgba(255,255,255,.2)"></i></div></sc-if>
+<section data-label="09 Proces" data-screen-label="09 Proces" class="sl sl--paper" style="--i:9;--n:11">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Proces</p>
+<h2>Cztery kroki<span class="sl-dot">.</span></h2>
+<ol class="sl-steps">
+<li class="done"><p class="sl-lbl">01 Diagnoza</p><p>Mapa drogi od ticketu do produkcji.</p></li>
+<li class="done"><p class="sl-lbl">02 Architektura</p><p>Rola AI, guardraile, narzędzia.</p></li>
+<li class="on"><p class="sl-lbl">03 Wdrożenie</p><p>Pilotaż na jednym zespole, 6&nbsp;tygodni.</p></li>
+<li><p class="sl-lbl">04 Utrwalenie</p><p>Playbook, metryki, ownership.</p></li>
+</ol>
+</div>
+<i class="sl-seg"></i>
 </section>
-<section data-label="06 Zamknięcie" data-screen-label="06 Zamknięcie" style="position:relative;width:1920px;height:1080px;background:#0F1115;color:#F2F3F5;font-family:'Geist',sans-serif;overflow:hidden">
-<sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px"></div></sc-if>
-<div style="position:absolute;top:64px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Archivo';font-weight:800;font-size:30px;letter-spacing:-.02em">Broniszewski<span style="color:#3D6BFF">.</span></span><span style="font-family:'JetBrains Mono';font-size:22px;color:#8B919C"><b style="color:#fff;font-weight:500">06</b> / 06</span></div>
-<div style="position:absolute;left:96px;right:96px;top:250px">
-<p style="font-family:'JetBrains Mono';font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#8B919C"><span style="color:#6A8DFF">//</span> Dziękuję</p>
-<h2 style="font-family:'Archivo';font-weight:800;font-size:190px;line-height:.9;letter-spacing:-.055em;margin-top:40px;color:#F2F3F5">Porozmawiajmy<span style="color:#3D6BFF">.</span></h2>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:48px;margin-top:96px;border-top:1px solid rgba(255,255,255,.14);padding-top:40px"><div style="display:flex;gap:56px;font-family:'JetBrains Mono';font-size:26px;color:#AEB3BD"><span>broniszewski.net</span><span>kontakt@broniszewski.net</span><span>in/przemyslaw-broniszewski</span></div><span style="flex:none;background:#3D6BFF;color:#fff;padding:22px 32px;font-family:'JetBrains Mono';font-size:22px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px">Umów rozmowę →</span></div></div>
-<sc-if value="{{ showSegments }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px"><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#fff"></i><i style="height:4px;border-radius:2px;background:#FF6B3D"></i></div></sc-if>
+<section data-label="10 Teza" data-screen-label="10 Teza" class="sl sl--paper" style="--i:10;--n:11">
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Teza</p>
+<p class="sl-h" style="max-width:1500px;text-wrap:balance">AI nie przyspieszy zespołu, który nie&nbsp;wie, gdzie traci czas<span class="sl-dot">.</span></p>
+<p class="sl-body" style="max-width:1100px;margin-top:56px">Najpierw mierzymy czas od ticketu do produkcji. Dopiero potem wybieramy narzędzie.</p>
+</div>
+<i class="sl-seg"></i>
+</section>
+<section data-label="11 Zamknięcie" data-screen-label="11 Zamknięcie" class="sl sl--blue" style="--i:11;--n:11">
+<div class="sl-grid"></div>
+<div class="sl-top"><span class="sl-wm">Broniszewski<span>.</span></span><span class="sl-count"></span></div>
+<div class="sl-main">
+<p class="sl-lbl"><span class="bn-blocks"></span> Dziękuję</p>
+<h2 style="--h:190px">Porozmawiajmy<span class="sl-dot">.</span></h2>
+<div class="sl-links"><a href="https://broniszewski.net">broniszewski.net</a><a href="mailto:kontakt@broniszewski.net">kontakt@broniszewski.net</a><a href="https://www.linkedin.com/in/przemys%C5%82aw-broniszewski/">LinkedIn: Przemysław Broniszewski</a></div>
+</div>
+<i class="sl-seg"></i>
 </section>
 </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;showGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motywy&quot;},&quot;showSegments&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motywy&quot;}}">
-class Component extends DCLogic {
-  renderVals() {
-    return { showGrid: this.props.showGrid ?? true, showSegments: this.props.showSegments ?? true };
-  }
-}
-</script>
 </body>
 </html>

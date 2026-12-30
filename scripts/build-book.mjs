@@ -10,8 +10,26 @@ import { marked } from 'marked';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TARGET = 'index.html';
 
-// Groups in the order Claude Design lists them; unknown groups follow alphabetically.
-const GROUP_ORDER = ['Templates', 'Brand', 'Colors', 'Type', 'Spacing', 'Components · Core', 'Components · Cards', 'Components · Content', 'Components · Forms', 'Components · Layout', 'Website'];
+// Menu order: the three layers from README.md, their groups, and the items in reading order.
+// Unlisted items follow the listed ones alphabetically; unlisted groups close the last section.
+const SECTIONS = [
+  ['Rdzeń', {
+    Brand: ['Logo', 'Motywy', 'Zdjęcia', 'Favicon'],
+    Colors: ['Niebieski', 'Ink scale', 'Semantic · light / dark'],
+    Type: ['Kroje', 'Skala', 'Nagłówek z etykietą'],
+  }],
+  ['Materiały', {
+    Templates: ['LinkedIn - post 4:5', 'LinkedIn - post 1:1', 'LinkedIn - karuzela 4:5', 'LinkedIn - baner profilu', 'Prezentacja / warsztat 16:9', 'Oferta PDF (A4)'],
+    Guidelines: ['LinkedIn', 'LinkedIn · karuzela', 'Podpis e-mail'],
+  }],
+  ['Interfejsy', {
+    Foundations: ['Spacing scale', 'Radii + grid', 'States + motion', 'Iconography'],
+    'Components · Core': ['Logo', 'Button', 'Eyebrow', 'SectionHeader', 'PageHeader', 'Tag + TagList', 'CheckList', 'Stat', 'Segments + Counter', 'LiveBadge'],
+    'Components · Cards': ['ServiceCard', 'CooperationCard', 'CaseStudyCard'],
+    'Components · Content': ['ArticleHeader', 'ArticleLayout', 'ArticleToc', 'ArticleImage', 'PullQuote', 'ChallengeBlock', 'ProblemListItem + TextSeparator', 'Timeline + TimelineItem', 'Faq', 'Pagination'],
+    'Components · Forms': ['ContactForm'],
+  }],
+];
 
 const attrs = (line) => Object.fromEntries([...line.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 
@@ -33,12 +51,18 @@ function collect() {
       items.push({ group: 'Templates', name, subtitle: description, path, kind: 'template' });
     }
   }
-  const rank = (group) => (GROUP_ORDER.includes(group) ? GROUP_ORDER.indexOf(group) : GROUP_ORDER.length);
-  const groups = [...new Set(items.map((i) => i.group))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-  return groups.map((group) => ({
-    group,
-    items: items.filter((i) => i.group === group).sort((a, b) => a.name.localeCompare(b.name, 'pl')),
-  }));
+  const listed = SECTIONS.flatMap(([, groups]) => Object.keys(groups));
+  const extra = [...new Set(items.map((i) => i.group))].filter((g) => !listed.includes(g)).sort();
+  return SECTIONS.map(([section, order], index) => {
+    const names = index === SECTIONS.length - 1 ? [...Object.keys(order), ...extra] : Object.keys(order);
+    const groups = names.map((group) => {
+      const rank = ({ name }) => (order[group]?.includes(name) ? order[group].indexOf(name) : Infinity);
+      const sorted = items.filter((i) => i.group === group)
+        .sort((a, b) => (rank(a) === rank(b) ? a.name.localeCompare(b.name, 'pl') : rank(a) - rank(b)));
+      return { group, items: sorted };
+    });
+    return { section, groups: groups.filter((g) => g.items.length) };
+  });
 }
 
 function build() {
@@ -65,6 +89,7 @@ body{margin:0;background:var(--bg-page);color:var(--fg-default);font-family:var(
 .side-head .bn-eyebrow{margin-top:12px}
 .menu{display:none}
 .nav{flex:1;overflow-y:auto;padding:12px 12px 32px}
+.nav h2{margin:20px 0 4px;padding:18px 12px 0;border-top:1px solid var(--line-default);font-family:var(--font-display);font-weight:var(--fw-bold);font-size:16px;letter-spacing:-.01em;line-height:1.2;color:var(--fg-default)}
 .nav details{margin-top:4px}
 .nav summary{list-style:none;cursor:pointer;padding:10px 12px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:12px;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--fg-muted)}
 .nav summary::-webkit-details-marker{display:none}
@@ -146,7 +171,12 @@ const TEMPLATE_WIDTH = 2400;
 
 const link = (id, text) => Object.assign(document.createElement('a'), { href: '#' + id, textContent: text });
 nav.append(link('readme', 'Readme'));
-for (const { group, items: list } of NAV) {
+for (const { section, groups } of NAV) {
+  nav.append(Object.assign(document.createElement('h2'), { textContent: section }));
+  for (const { group, items: list } of groups) nav.append(groupMenu(group, list));
+}
+
+function groupMenu(group, list) {
   const details = document.createElement('details');
   details.open = true;
   details.append(Object.assign(document.createElement('summary'), { textContent: group }));
@@ -154,7 +184,7 @@ for (const { group, items: list } of NAV) {
     items.set(item.path, item);
     details.append(link(item.path, item.name));
   }
-  nav.append(details);
+  return details;
 }
 
 let resize;
@@ -239,5 +269,5 @@ if (process.argv.includes('--check')) {
   console.log(`${TARGET} is up to date`);
 } else {
   writeFileSync(target, html);
-  console.log(`${TARGET}: ${collect().reduce((n, g) => n + g.items.length, 0)} pages`);
+  console.log(`${TARGET}: ${collect().flatMap((s) => s.groups).reduce((n, g) => n + g.items.length, 0)} pages`);
 }

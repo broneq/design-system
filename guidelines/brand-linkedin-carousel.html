@@ -1,4 +1,4 @@
-<!-- @dsCard group="Brand" viewport="900x720" name="LinkedIn · karuzela" subtitle="Rytm teł, stała rama, pomarańcz tylko w pasku" -->
+<!-- @dsCard group="Guidelines" viewport="900x720" name="LinkedIn · karuzela" subtitle="Rytm teł, stała rama, jeden pasek postępu" -->
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>
 body{padding:0}
 .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
@@ -14,7 +14,8 @@ body{padding:0}
 .mini s{position:absolute;left:6px;right:6px;top:7px;display:grid;grid-template-columns:repeat(10,1fr);gap:1px}
 .mini u{height:2px;background:var(--o)}
 .mini u.done{background:var(--d)}
-.mini u.on{background:var(--bn-signal-500)}
+.mini u.on{background:var(--bn-blue-600)}
+.mini.blue u.on{background:var(--bn-ink-900)}
 .mini em{position:absolute;left:6px;bottom:22px;width:62%;height:5px;background:var(--t);border-radius:1px}
 .mini em.short{bottom:14px;width:38%}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-default)}
@@ -48,18 +49,18 @@ code{font-family:var(--font-mono);font-size:12px;color:var(--fg-default)}
 </div>
 <div class="rules">
   <div><p class="lbl" style="margin-bottom:12px">Wolno</p><ul class="list-check">
-    <li><span>Mieszać ciemne i jasne tła; rama zostaje ta sama: etykieta, licznik, paski, margines 88</span></li>
+    <li><span>Mieszać ciemne i jasne tła; rama zostaje ta sama: bloki z etykietą, licznik, pasek, margines 88</span></li>
     <li><span>Jeden jasny slajd na trzy, zawsze między ciemnymi</span></li>
     <li><span>Przenieść środek posta (wykres, checklistę, terminal) do ramy slajdu</span></li>
     <li><span>Wybrać okładkę niebieską albo z portretem</span></li>
     <li><span>6 do 10 slajdów; licznik <code>/ NN</code> i <code>--n</code> równe liczbie slajdów</span></li>
   </ul></div>
   <div><p class="lbl" style="margin-bottom:12px">Nie wolno</p><ul class="list-check no">
-    <li><span>Pomarańczu w treści slajdu; należy tylko do bieżącego segmentu, wyróżnienia są niebieskie</span></li>
+    <li><span>Drugiego numeru nad nagłówkiem; kolejność pokazują licznik i pasek</span></li>
     <li><span>Niebieskiego tła w środku karuzeli ani dwóch jasnych slajdów obok siebie</span></li>
     <li><span>Wklejać całego posta jako slajdu; post ma własną stopkę i nie ma paska</span></li>
     <li><span>Zdjęć na slajdach z treścią; portret tylko na okładce i jako awatar w CTA</span></li>
-    <li><span><code>//</code> poza okładką; w środku zwykłe etykiety, np. „Krok&nbsp;02&nbsp;z&nbsp;05”</span></li>
+    <li><span>Adresu na każdym slajdzie; <code>broniszewski.net</code> tylko na ostatnim</span></li>
   </ul></div>
 </div>
 </body></html>

@@ -7,16 +7,27 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="LinkedIn — baner profilu" description="Baner 1584×396, ciemny z siatką; treść po prawej (lewy dół zasłania zdjęcie profilowe)" -->
-<helmet><script src="./ds-base.js"></script></helmet>
-<div style="min-height:100vh;background:#E7E8EB;padding:64px;font-family:'Geist',sans-serif">
-<div data-screen-label="Baner" style="width:1584px;height:396px;background-color:#0F1115;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:66px 66px;color:#F2F3F5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 96px">
-<div style="text-align:right">
-<p style="font-family:'JetBrains Mono';font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#8B919C"><span style="color:#6A8DFF">//</span> Architekt · Procesy · AI w SDLC</p>
-<p style="font-family:'Archivo';font-weight:800;font-size:108px;line-height:.9;letter-spacing:-.055em;margin-top:22px">Szybszy SDLC<span style="color:#3D6BFF">.</span></p>
-<p style="display:flex;justify-content:flex-end;align-items:center;gap:14px;font-family:'JetBrains Mono';font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#C9CDD4;margin-top:26px"><i style="width:9px;height:9px;border-radius:50%;background:#FF6B3D;box-shadow:0 0 0 5px rgba(255,107,61,.22)"></i>Wolne terminy od listopada · broniszewski.net</p>
+<!-- @template name="LinkedIn - baner profilu" description="Baner 1584×396, ciemny z siatką; treść zaczyna się za zdjęciem profilowym" -->
+<helmet><script src="./ds-base.js"></script><style>
+.lb-board{min-height:100vh;background:#E7E8EB;padding:64px;font-family:var(--font-sans)}
+.lb{--grid-line:rgba(255,255,255,.05);--grid-size:66px;position:relative;width:1584px;height:396px;overflow:hidden;background-color:var(--bn-ink-900);color:#F2F3F5}
+/* Text starts at 724px: LinkedIn covers the left side with the profile photo, more of it on a phone */
+.lb-text{position:absolute;left:724px;top:0;height:396px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+.lb-text *{margin:0}
+.lb-label{font-family:var(--font-mono);font-size:31px;letter-spacing:.02em;line-height:1.6;text-transform:uppercase;color:#AEB3BD}
+.lb-label .bn-blocks{color:var(--bn-blue-400)}
+.lb .bn-bar{margin:24px 0 18px;background:var(--bn-blue-600)}
+.lb-h{font-family:var(--font-display);font-weight:800;font-size:82px;letter-spacing:var(--ls-heading);word-spacing:var(--ws-heading);line-height:var(--lh-heading)}
+.lb-h .bn-dot{color:var(--bn-blue-600)}
+.lb-note{margin-top:16px;max-width:900px;font-size:16px;line-height:1.5;color:var(--bn-ink-600)}
+</style></helmet>
+<div class="lb-board">
+<div data-screen-label="Baner" class="lb bn-grid"><div class="lb-text">
+<p class="lb-label"><span class="bn-blocks"></span> Audyty i&nbsp;naprawa procesów</p>
+<span class="bn-bar"></span>
+<p class="lb-h">Wchodzę, gdy<br>sprint trwa kwartał<span class="bn-dot">.</span></p>
 </div></div>
-<p style="font-family:'JetBrains Mono';font-size:13px;color:#5E6470;margin-top:16px;max-width:1584px">Strefa bezpieczna: nie umieszczaj treści w lewym dolnym ~560×200 px (zdjęcie profilowe) ani przy krawędziach na mobile.</p>
+<p class="lb-note">Lewe 724 px zostaw puste: tam LinkedIn kładzie zdjęcie profilowe. Nagłówek ma co najmniej 80 px, żeby dało się go przeczytać na telefonie.</p>
 </div>
 </x-dc>
 </body>
