@@ -8,7 +8,7 @@ The system has three layers:
 2. **Materials** - LinkedIn posts, carousels and banner, slide decks, PDF offer. `templates/`, rendered by the `linkedin-graphics` and `presentations` skills.
 3. **Interfaces** - React components and `bn-` classes for websites and apps. `components/`.
 
-The core and the materials follow the 2026-12 audit. The components work and use the new colours, but still carry older details: a typed `//` in Eyebrow and a round dot in LiveBadge and the header. They get their own update. Until then use them as they are, and do not copy those two details into anything new.
+The core and the materials follow the 2026-12 audit. The components work and use the new colours, but still carry older details: a typed `//` in Eyebrow and a round dot in LiveBadge. They get their own update. Until then use them as they are, and do not copy those two details into anything new.
 
 ## Brand in one paragraph
 A heavy **Archivo 800** headline that ends with a **square blue period**, a short blue bar above it, and one label opened by two **slanted blocks**. One blue, `#2D5BFF`, on ink, white or as a full background. Geist for reading, JetBrains Mono for labels and code. A portrait on blue and technical drawings instead of stock photos. Everything is left-aligned.
@@ -76,7 +76,7 @@ The tone changes with the situation:
 - Texts in the templates are examples. Replace all of them.
 
 ## Interfaces
-- **Themes:** light by default and `.bn-dark`. The same semantic tokens flip. One blue band (`FinalCTA`) per page.
+- **Themes:** light by default and `.bn-dark`. The same semantic tokens flip. One blue band per page. There is no ready site header, hero, closing section or footer: each project builds its own from the core and sets `--header-h` to the height of its sticky header (`0px` without one).
 - **Layout:** 1312px container, 20-64px fluid side padding, fluid section rhythm (`--section-y` 72→120px, `--section-y-tight` 48→72px, `--section-head-gap` 40→64px between 390px and 1200px), left-aligned. Multi-column content uses `.bn-cols` (`--2`/`--3`/`--4`/`--split`, gap via `--cols-gap`): `--3`/`--4` drop to 2 columns ≤1024px (an odd last `--3` item spans the full row), everything is 1 column ≤768px - never hand-written `grid-template-columns`. `.bn-cols--fixed` keeps a `--3`/`--4` count at 769-1024px for short items (stats, plain cards). `.bn-cols--mobile-reverse` puts the last column first on mobile (e.g. the contact form before the "what happens next" steps). Breakpoints are only 1024px and 768px. A section header with an action beside it goes in `.bn-section-row`; process steps are `li.bn-step` (a one-segment `Segments` bar as the top edge of a `ServiceCard`, lit only on the highlighted step); prev/next links at the end of an article use `nav.bn-post-nav` inside a `.container.bn-article-grid`, so they line up with the prose column (`a.prev`/`a.next` with `.dir` + `.title`). Direct contact links under a column go in `.bn-contact-direct` (Eyebrow, 44px-tall links, LiveBadge). Text only for screen readers uses `.bn-sr-only`. A source line under stats is `p.bn-footnote`; a list under its own Eyebrow gets `ul.bn-fit-list`. Grids use hairlines (1px `--line-default`, 2px `--line-strong` for table tops) rather than shadows.
 - **Radii:** 2px buttons, tags and inputs, 4px cards and images.
 - **Shadows:** none, except `--shadow-pop` for popovers.
@@ -85,20 +85,19 @@ The tone changes with the situation:
 ## Accessibility
 - Text pairs meet WCAG AA 4.5:1 in both themes; UI boundaries (input borders `--line-input`, focus) meet 3:1.
 - Focus: every `:focus-visible` gets a 2px solid `--focus-color` outline with 2px offset (white on the blue band). Never replace it with a translucent shadow.
-- Header renders a "Przejdź do treści" skip link to `#main`; `scroll-padding-top` keeps focused/anchored content clear of the sticky header.
+- Every page starts with a "Przejdź do treści" link to `#main` (`.bn-skip-link`); `scroll-padding-top` keeps focused/anchored content clear of the sticky header.
 - Touch targets are at least 44×44px on coarse pointers.
 - `prefers-reduced-motion` disables animation, transitions and smooth scroll.
 
 ## Components
-Core: Button, Eyebrow, Tag, TagList, LiveBadge, Segments, Counter, Stat, SectionHeader, PageHeader (`size` lg / md), CheckList.
+Core: Logo, Button, Eyebrow, Tag, TagList, LiveBadge, Segments, Counter, Stat, SectionHeader, PageHeader (`size` lg / md), CheckList.
 Cards: CaseStudyCard, ServiceCard, CooperationCard (engagement formats as a ladder, one `featured`).
 Content: Timeline, TimelineItem, ProblemListItem, TextSeparator, ArticleHeader, ArticleLayout (with `toc`: sticky ArticleToc beside the prose), ArticleToc, ArticleImage, PullQuote, ChallengeBlock, Pagination, Faq.
 Forms: ContactForm.
-Layout: Header, Logo, Hero, FinalCTA, Footer.
 
 ## Files
 - `styles.css` → `tokens/` (fonts, colors, typography, spacing, effects, base, components)
-- `components/<group>/<Name>/` - one folder per component: `.jsx`, `.d.ts`, `.prompt.md`, `.card.html` (groups: core, cards, content, forms, layout)
+- `components/<group>/<Name>/` - one folder per component: `.jsx`, `.d.ts`, `.prompt.md`, `.card.html` (groups: core, cards, content, forms)
 - `guidelines/` - foundation cards (colors, type, spacing, brand)
 - `assets/logo/` - wordmark and the short mark "B." as SVG, PDF and PNG; `assets/images/` - portrait and a sample technical drawing
 - `assets/favicon/` - favicon set ("B." on an ink tile): `favicon.svg` snapped to the 32 px grid (retina tabs, mark centred), `favicon.ico` snapped to the 16 px grid (1x), `apple-touch-icon.png`, maskable `icon-192/512.png`, `site.webmanifest`. Head tags on the Favicon card in `guidelines/`.

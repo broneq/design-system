@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"},{"name":"FinalCTA","sourcePath":"components/layout/FinalCTA/FinalCTA.jsx"},{"name":"Footer","sourcePath":"components/layout/Footer/Footer.jsx"},{"name":"Logo","sourcePath":"components/layout/Header/Header.jsx"},{"name":"Header","sourcePath":"components/layout/Header/Header.jsx"},{"name":"Hero","sourcePath":"components/layout/Hero/Hero.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"b007de27b6fe","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"a8ef412238b2","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"b8c7c25b73bc","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/ContactForm/ContactForm.jsx":"ce72289c1e4a","components/layout/FinalCTA/FinalCTA.jsx":"084326b7e5fe","components/layout/Footer/Footer.jsx":"fd9875f8705a","components/layout/Header/Header.jsx":"61650e789e5c","components/layout/Hero/Hero.jsx":"cecb9393afd4"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"Logo","sourcePath":"components/core/Logo/Logo.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"b007de27b6fe","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"a8ef412238b2","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/Logo/Logo.jsx":"be0ce2778ce2","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"b8c7c25b73bc","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/ContactForm/ContactForm.jsx":"ce72289c1e4a"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -524,6 +524,22 @@ function LiveBadge({
 Object.assign(__ds_scope, { LiveBadge });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/LiveBadge/LiveBadge.jsx", error: String((e && e.message) || e) }); }
 
+// components/core/Logo/Logo.jsx
+try { (() => {
+function Logo({
+  onClick
+}) {
+  return /*#__PURE__*/React.createElement("a", {
+    className: "bn-logo",
+    href: "/",
+    onClick: onClick
+  }, "Broniszewski", /*#__PURE__*/React.createElement("span", {
+    className: "dot"
+  }, "."));
+}
+Object.assign(__ds_scope, { Logo });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Logo/Logo.jsx", error: String((e && e.message) || e) }); }
+
 // components/core/SectionHeader/SectionHeader.jsx
 try { (() => {
 const withDot = t => typeof t === 'string' && t.endsWith('.') ? /*#__PURE__*/React.createElement(React.Fragment, null, t.slice(0, -1), /*#__PURE__*/React.createElement("span", {
@@ -902,374 +918,6 @@ function ContactForm({
 Object.assign(__ds_scope, { ContactForm });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/ContactForm/ContactForm.jsx", error: String((e && e.message) || e) }); }
 
-// components/layout/FinalCTA/FinalCTA.jsx
-try { (() => {
-const withDot = t => typeof t === 'string' && t.endsWith('.') ? /*#__PURE__*/React.createElement(React.Fragment, null, t.slice(0, -1), /*#__PURE__*/React.createElement("span", {
-  className: "bn-dot"
-}, ".")) : t;
-function FinalCTA({
-  title = 'Porozmawiajmy o Twoim zespole.',
-  intro,
-  eyebrow = 'Podczas rozmowy',
-  points = [],
-  avatar,
-  invitation = '30 minut, bez zobowiązań',
-  author = 'Przemysław Broniszewski',
-  ctaLabel = 'Umów rozmowę',
-  ctaHref = '/kontakt',
-  onCta,
-  note
-}) {
-  return /*#__PURE__*/React.createElement("section", {
-    className: "bn-final-cta bn-grid"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container grid"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", null, withDot(title)), intro && /*#__PURE__*/React.createElement("p", {
-    className: "intro"
-  }, intro), points.length > 0 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
-    className: "eyebrow"
-  }, "// ", eyebrow), /*#__PURE__*/React.createElement("ul", null, points.map((p, i) => /*#__PURE__*/React.createElement("li", {
-    key: i
-  }, p))))), /*#__PURE__*/React.createElement("div", {
-    className: "card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "trust"
-  }, avatar ? /*#__PURE__*/React.createElement("img", {
-    className: "avatar",
-    src: avatar,
-    alt: author
-  }) : /*#__PURE__*/React.createElement("span", {
-    className: "avatar"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "invite"
-  }, invitation), /*#__PURE__*/React.createElement("p", {
-    className: "author"
-  }, author))), /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    block: true,
-    href: ctaHref,
-    onClick: onCta,
-    arrow: true
-  }, ctaLabel), note && /*#__PURE__*/React.createElement("p", {
-    className: "next"
-  }, note))));
-}
-Object.assign(__ds_scope, { FinalCTA });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/layout/FinalCTA/FinalCTA.jsx", error: String((e && e.message) || e) }); }
-
-// components/layout/Header/Header.jsx
-try { (() => {
-const DEFAULT_LINKS = [{
-  href: '/o-mnie',
-  label: 'O mnie'
-}, {
-  href: '/uslugi',
-  label: 'Usługi'
-}, {
-  href: '/doswiadczenie',
-  label: 'Doświadczenie'
-}, {
-  href: '/wiedza',
-  label: 'Wiedza'
-}];
-const FOCUSABLE = 'a[href], button:not([disabled])';
-function Logo({
-  onClick
-}) {
-  return /*#__PURE__*/React.createElement("a", {
-    className: "bn-logo",
-    href: "/",
-    onClick: onClick
-  }, "Broniszewski", /*#__PURE__*/React.createElement("span", {
-    className: "dot"
-  }, "."));
-}
-function Header({
-  links = DEFAULT_LINKS,
-  current,
-  onNavigate,
-  ctaLabel = 'Porozmawiajmy',
-  ctaHref = '/kontakt',
-  dark = false,
-  extra,
-  skipTo = '#main',
-  status,
-  email,
-  linkedin
-}) {
-  const [open, setOpen] = React.useState(false);
-  const toggleRef = React.useRef(null);
-  const closeRef = React.useRef(null);
-  const menuRef = React.useRef(null);
-  React.useEffect(() => {
-    if (!open) return undefined;
-    const root = document.documentElement;
-    root.style.overflow = 'hidden';
-    closeRef.current.focus();
-    const onKey = e => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      // Keep focus inside the open menu (aria-modal)
-      const items = menuRef.current.querySelectorAll(FOCUSABLE);
-      const first = items[0],
-        last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      root.style.overflow = '';
-      if (toggleRef.current) toggleRef.current.focus();
-    };
-  }, [open]);
-  const nav = href => e => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(href);
-    }
-    setOpen(false);
-  };
-  // The CTA already leads to ctaHref, so the menu list skips that link
-  const menuLinks = links.filter(l => l.href !== ctaHref);
-  return /*#__PURE__*/React.createElement("header", {
-    className: 'bn-header' + (dark ? ' bn-dark' : '')
-  }, skipTo && /*#__PURE__*/React.createElement("a", {
-    className: "bn-skip-link",
-    href: skipTo
-  }, "Przejd\u017A do tre\u015Bci"), /*#__PURE__*/React.createElement("div", {
-    className: "container inner"
-  }, /*#__PURE__*/React.createElement(Logo, {
-    onClick: nav('/')
-  }), /*#__PURE__*/React.createElement("nav", {
-    "aria-label": "G\u0142\xF3wna nawigacja"
-  }, /*#__PURE__*/React.createElement("ul", null, links.map(l => /*#__PURE__*/React.createElement("li", {
-    key: l.href
-  }, /*#__PURE__*/React.createElement("a", {
-    href: l.href,
-    className: current === l.href ? 'current' : '',
-    "aria-current": current === l.href ? 'page' : undefined,
-    onClick: nav(l.href)
-  }, l.label))))), /*#__PURE__*/React.createElement("div", {
-    className: "right"
-  }, extra && /*#__PURE__*/React.createElement("span", {
-    className: "extra bn-label"
-  }, extra), /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    size: "sm",
-    href: ctaHref,
-    onClick: nav(ctaHref)
-  }, ctaLabel), /*#__PURE__*/React.createElement("button", {
-    ref: toggleRef,
-    className: "hamburger",
-    "aria-label": "Otw\xF3rz menu",
-    "aria-expanded": open,
-    "aria-controls": "bn-mobile-menu",
-    onClick: () => setOpen(true)
-  }, /*#__PURE__*/React.createElement("i", {
-    className: "fa fa-bars",
-    "aria-hidden": "true"
-  })))), /*#__PURE__*/React.createElement("div", {
-    ref: menuRef,
-    id: "bn-mobile-menu",
-    className: 'bn-mobile-menu bn-dark bn-grid' + (open ? ' open' : ''),
-    role: "dialog",
-    "aria-modal": "true",
-    "aria-label": "Menu"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container inner"
-  }, /*#__PURE__*/React.createElement(Logo, {
-    onClick: nav('/')
-  }), /*#__PURE__*/React.createElement("button", {
-    ref: closeRef,
-    className: "close",
-    "aria-label": "Zamknij menu",
-    onClick: () => setOpen(false)
-  }, /*#__PURE__*/React.createElement("i", {
-    className: "fa fa-xmark",
-    "aria-hidden": "true"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "container body"
-  }, /*#__PURE__*/React.createElement("nav", {
-    "aria-label": "Menu mobilne"
-  }, /*#__PURE__*/React.createElement("ol", null, menuLinks.map((l, i) => /*#__PURE__*/React.createElement("li", {
-    key: l.href,
-    style: {
-      '--i': i
-    }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: l.href,
-    "aria-current": current === l.href ? 'page' : undefined,
-    onClick: nav(l.href)
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "num",
-    "aria-hidden": "true"
-  }, String(i + 1).padStart(2, '0')), l.label))))), /*#__PURE__*/React.createElement("div", {
-    className: "foot"
-  }, status && /*#__PURE__*/React.createElement(__ds_scope.LiveBadge, null, status), /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    block: true,
-    href: ctaHref,
-    onClick: nav(ctaHref),
-    arrow: true
-  }, ctaLabel), (email || linkedin) && /*#__PURE__*/React.createElement("ul", {
-    className: "contact"
-  }, email && /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: 'mailto:' + email
-  }, email)), linkedin && /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: linkedin,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("i", {
-    className: "fab fa-linkedin",
-    "aria-hidden": "true"
-  }), "LinkedIn")))))));
-}
-Object.assign(__ds_scope, { Logo, Header });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/layout/Header/Header.jsx", error: String((e && e.message) || e) }); }
-
-// components/layout/Footer/Footer.jsx
-try { (() => {
-const DEFAULT_LINKS = [{
-  href: '/o-mnie',
-  label: 'O mnie'
-}, {
-  href: '/uslugi',
-  label: 'Usługi'
-}, {
-  href: '/wiedza',
-  label: 'Wiedza'
-}, {
-  href: '/kontakt',
-  label: 'Kontakt'
-}];
-function Footer({
-  links = DEFAULT_LINKS,
-  onNavigate,
-  tagline = 'Architektura, procesy i AI w cyklu wytwarzania oprogramowania.',
-  status,
-  linkedin = 'https://www.linkedin.com/in/przemys%C5%82aw-broniszewski/',
-  email,
-  year = new Date().getFullYear()
-}) {
-  const nav = href => e => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(href);
-    }
-  };
-  return /*#__PURE__*/React.createElement("footer", {
-    className: "bn-footer bn-dark bn-grid"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "grid"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Logo, {
-    onClick: nav('/')
-  }), /*#__PURE__*/React.createElement("p", {
-    className: "tagline"
-  }, tagline), status && /*#__PURE__*/React.createElement(__ds_scope.LiveBadge, null, status)), /*#__PURE__*/React.createElement("nav", {
-    "aria-labelledby": "bn-footer-nav"
-  }, /*#__PURE__*/React.createElement("h2", {
-    id: "bn-footer-nav",
-    className: "head"
-  }, "Nawigacja"), /*#__PURE__*/React.createElement("ul", null, links.map(l => /*#__PURE__*/React.createElement("li", {
-    key: l.href
-  }, /*#__PURE__*/React.createElement("a", {
-    href: l.href,
-    onClick: nav(l.href)
-  }, l.label))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
-    className: "head"
-  }, "Kontakt"), /*#__PURE__*/React.createElement("ul", {
-    className: "social"
-  }, email && /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: 'mailto:' + email
-  }, email)), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: linkedin,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("i", {
-    className: "fab fa-linkedin",
-    "aria-hidden": "true"
-  }), "LinkedIn"))))), /*#__PURE__*/React.createElement("div", {
-    className: "mega",
-    "aria-hidden": "true"
-  }, "Broniszewski", /*#__PURE__*/React.createElement("span", {
-    className: "dot"
-  }, ".")), /*#__PURE__*/React.createElement("div", {
-    className: "bottom"
-  }, /*#__PURE__*/React.createElement("span", null, "\xA9 ", year, " broniszewski.net"), /*#__PURE__*/React.createElement("a", {
-    href: "/polityka-prywatnosci",
-    onClick: nav('/polityka-prywatnosci')
-  }, "Polityka prywatno\u015Bci"))));
-}
-Object.assign(__ds_scope, { Footer });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/layout/Footer/Footer.jsx", error: String((e && e.message) || e) }); }
-
-// components/layout/Hero/Hero.jsx
-try { (() => {
-const withDot = t => typeof t === 'string' && t.endsWith('.') ? /*#__PURE__*/React.createElement(React.Fragment, null, t.slice(0, -1), /*#__PURE__*/React.createElement("span", {
-  className: "bn-dot"
-}, ".")) : t;
-function Hero({
-  eyebrow,
-  title,
-  subheading,
-  primaryCta,
-  secondaryCta,
-  status,
-  tags,
-  trust,
-  image,
-  imageAlt = '',
-  dark = true,
-  children
-}) {
-  const lines = Array.isArray(title) ? title : [title];
-  const t = tags || trust;
-  return /*#__PURE__*/React.createElement("section", {
-    className: 'bn-hero bn-grid' + (dark ? ' bn-dark' : '')
-  }, image && /*#__PURE__*/React.createElement("div", {
-    className: "media"
-  }, /*#__PURE__*/React.createElement("img", {
-    src: image,
-    alt: imageAlt
-  })), image && /*#__PURE__*/React.createElement("div", {
-    className: "fade"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "content fade-in"
-  }, eyebrow && /*#__PURE__*/React.createElement(__ds_scope.Eyebrow, null, eyebrow), /*#__PURE__*/React.createElement("h1", null, lines.map((l, i) => /*#__PURE__*/React.createElement(React.Fragment, {
-    key: i
-  }, i > 0 && /*#__PURE__*/React.createElement("br", null), withDot(l)))), subheading && /*#__PURE__*/React.createElement("p", {
-    className: "lead"
-  }, subheading), (primaryCta || secondaryCta) && /*#__PURE__*/React.createElement("div", {
-    className: "cta-group"
-  }, primaryCta && /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    href: primaryCta.href,
-    onClick: primaryCta.onClick,
-    arrow: true
-  }, primaryCta.label), secondaryCta && /*#__PURE__*/React.createElement(__ds_scope.Button, {
-    variant: "secondary",
-    href: secondaryCta.href,
-    onClick: secondaryCta.onClick
-  }, secondaryCta.label)), status && /*#__PURE__*/React.createElement("div", {
-    className: "status"
-  }, /*#__PURE__*/React.createElement(__ds_scope.LiveBadge, null, status)), t && t.length > 0 && /*#__PURE__*/React.createElement("div", {
-    className: "tags"
-  }, /*#__PURE__*/React.createElement(__ds_scope.TagList, {
-    items: t
-  })), children)));
-}
-Object.assign(__ds_scope, { Hero });
-})(); } catch (e) { __ds_ns.__errors.push({ path: "components/layout/Hero/Hero.jsx", error: String((e && e.message) || e) }); }
-
 __ds_ns.CaseStudyCard = __ds_scope.CaseStudyCard;
 
 __ds_ns.CooperationCard = __ds_scope.CooperationCard;
@@ -1308,6 +956,8 @@ __ds_ns.Eyebrow = __ds_scope.Eyebrow;
 
 __ds_ns.LiveBadge = __ds_scope.LiveBadge;
 
+__ds_ns.Logo = __ds_scope.Logo;
+
 __ds_ns.PageHeader = __ds_scope.PageHeader;
 
 __ds_ns.SectionHeader = __ds_scope.SectionHeader;
@@ -1323,15 +973,5 @@ __ds_ns.Tag = __ds_scope.Tag;
 __ds_ns.TagList = __ds_scope.TagList;
 
 __ds_ns.ContactForm = __ds_scope.ContactForm;
-
-__ds_ns.FinalCTA = __ds_scope.FinalCTA;
-
-__ds_ns.Footer = __ds_scope.Footer;
-
-__ds_ns.Logo = __ds_scope.Logo;
-
-__ds_ns.Header = __ds_scope.Header;
-
-__ds_ns.Hero = __ds_scope.Hero;
 
 })();

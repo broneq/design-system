@@ -1,5 +1,5 @@
 /**
- * Segmented progress bar (3px bars, 8px gap). Done = full ink, current = blue, rest = 20%. Optional mono labels under each bar. Used on slides, carousels, process steps and the hero.
+ * Segmented progress bar (3px bars, 8px gap). Done = full ink, current = blue, rest = 20%. Optional mono labels under each bar. Used on slides, carousels and process steps.
  */
 export interface SegmentsProps {
   /** Number of segments (defaults to labels.length) */
