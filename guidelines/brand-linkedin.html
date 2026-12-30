@@ -1,4 +1,4 @@
-<!-- @dsCard group="Brand" viewport="900x760" name="LinkedIn" subtitle="Formaty, marginesy, 20 układów postów, pomarańcz raz" -->
+<!-- @dsCard group="Brand" viewport="900x760" name="LinkedIn" subtitle="Formaty, marginesy, 17 układów postów, zasady" -->
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>
 body{padding:0}
 .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
@@ -17,6 +17,7 @@ body{padding:0}
 .tile s{position:absolute;left:8.8px;right:8.8px;top:8.8px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 .tile s u{height:2px;background:rgba(255,255,255,.25)}
 .tile s u.on{background:var(--bn-blue-600)}
+.tile.blue s u.on{background:var(--bn-ink-900)}
 .tile s u.done{background:rgba(255,255,255,.7)}
 .car{display:flex;gap:6px}
 .car .tile{width:72px;height:90px}
@@ -44,30 +45,31 @@ code{font-family:var(--font-mono);font-size:12px;color:var(--fg-default)}
 </div>
 <div class="map">
   <div><p class="lbl">Teza i opinia</p><ul>
-    <li><code>01</code>Manifest</li><li><code>03</code>Cytat</li><li><code>13</code>Mit i fakt</li><li><code>18</code>Notatka tekstowa</li><li><code>12</code>Ankieta</li>
+    <li><code>01</code>Manifest</li><li><code>03</code>Cytat</li><li><code>12</code>Mit i fakt</li><li><code>16</code>Notatka tekstowa</li><li><code>11</code>Ankieta</li>
   </ul></div>
   <div><p class="lbl">Dane i wynik</p><ul>
-    <li><code>05</code>Jedna liczba</li><li><code>06</code>Przed i po</li><li><code>19</code>Wykres</li><li><code>09</code>Checklista</li><li><code>16</code>Słownik</li>
+    <li><code>04</code>Jedna liczba</li><li><code>05</code>Przed i po</li><li><code>17</code>Wykres</li><li><code>08</code>Checklista</li><li><code>15</code>Słownik</li>
   </ul></div>
   <div><p class="lbl">Proces i wydarzenia</p><ul>
-    <li><code>07</code>Terminal</li><li><code>08</code>Mapa procesu</li><li><code>11</code>Rysunek techniczny</li><li><code>15</code>Oś czasu</li><li><code>14</code>Wydarzenie</li>
+    <li><code>06</code>Terminal</li><li><code>07</code>Mapa procesu</li><li><code>14</code>Oś czasu</li><li><code>13</code>Wydarzenie</li>
   </ul></div>
-  <div><p class="lbl">Ze zdjęciem</p><ul>
-    <li><code>02</code>Portret na błękicie</li><li><code>04</code>Pas portretowy</li><li><code>10</code>Case study</li><li><code>17</code>Okładka notatki</li><li><code>20</code>Duotone</li>
+  <div><p class="lbl">Portret i rysunek</p><ul>
+    <li><code>02</code>Portret na błękicie</li><li><code>09</code>Case study</li><li><code>10</code>Rysunek techniczny</li>
   </ul></div>
 </div>
 <div class="rules">
   <div><p class="lbl" style="margin-bottom:12px">Zasady</p><ul class="list-check">
-    <li><span>Nagłówek Archivo 800 z niebieską kropką, treść Geist, etykiety <code>//</code> w JetBrains Mono</span></li>
-    <li><span>Pomarańcz najwyżej raz na grafikę; w karuzeli należy tylko do bieżącego segmentu</span></li>
-    <li><span>Tekst i logotyp nie wychodzą poza margines bezpieczny</span></li>
+    <li><span>Ścięte bloki otwierają główną etykietę, raz na grafikę</span></li>
+    <li><span>Niebieski wyróżnia jedną rzecz: bieżący krok, ważny wiersz albo lepszy wynik</span></li>
+    <li><span>Najmniejszy tekst ma 28 px, etykieta 32 px</span></li>
+    <li><span>W stopce samo logo, bez adresu i hasła</span></li>
     <li><span>Jedna myśl na grafikę; szczegóły idą do treści posta</span></li>
   </ul></div>
   <div><p class="lbl" style="margin-bottom:12px">Zdjęcia i dane</p><ul class="list-check">
+    <li><span>Teksty w szablonach to przykłady. Podmień wszystkie</span></li>
     <li><span>Portret ma niebieskie tło, więc zlewa się z <code>--bn-blue-600</code>; nie wycinaj go</span></li>
-    <li><span>Zdjęcia projektów tylko w układach 10, 17 i 20; duotone wymaga jednolitego kadru</span></li>
-    <li><span>Liczby przykładowe podpisuj „Dane przykładowe”; nigdy nie publikuj ich jako wyników</span></li>
-    <li><span>Pierwsza osoba liczby pojedynczej, nigdy „my”</span></li>
+    <li><span>Case study dostaje rysunek procesu albo zdjęcie z tego projektu, nigdy stock</span></li>
+    <li><span>Liczba ma źródło i wielkość próby; danych przykładowych nie publikuj</span></li>
   </ul></div>
 </div>
 </body></html>
