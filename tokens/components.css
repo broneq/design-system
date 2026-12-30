@@ -278,7 +278,7 @@
 @media (max-width:768px){.bn-post-nav{grid-template-columns:minmax(0,1fr)}.bn-post-nav .next{grid-column:1;align-items:flex-start;text-align:left}}
 .bn-pagination{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:48px auto;font-family:var(--font-mono);font-size:15px}
 .bn-pagination button{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-width:44px;height:44px;border:1px solid transparent;border-radius:var(--radius-xs);background:none;font:inherit;color:var(--fg-muted);cursor:pointer}
-.bn-pagination .nav-link{color:var(--fg-default)}
+.bn-pagination .nav-link{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-default)}
 .bn-pagination .nav-link.is-off{visibility:hidden}
 .bn-pagination .arr{font-family:var(--font-sans);font-size:18px;line-height:1}
 .bn-pagination .page-list{list-style:none;display:flex;gap:4px;flex:1;justify-content:center}
@@ -288,21 +288,50 @@
 /* Phones get arrows without words and a shorter list, so any number of pages fits 390px */
 .bn-pagination .page-list--compact{display:none}
 @media (max-width:768px){.bn-pagination{gap:4px}.bn-pagination .txt,.bn-pagination .page-list--full{display:none}.bn-pagination .page-list--compact{display:flex}}
-/* Form */
-.bn-form{display:flex;flex-direction:column;gap:20px}
-.bn-form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.bn-form .group{display:flex;flex-direction:column;gap:8px}
-.bn-form .full{grid-column:1/-1}
-.bn-form label{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
-.bn-form .req{color:var(--accent-text)}
-.bn-input{min-height:52px;padding:0 16px;border:1px solid var(--line-input);border-radius:var(--radius-xs);font:inherit;font-size:16px;color:var(--fg-default);background:var(--bg-raised);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+/* Message - the result of an action; the only place for green and red besides field errors */
+.bn-message{padding:16px 20px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);font-size:16px;line-height:1.5;color:var(--fg-body)}
+.bn-message .title{margin:0;font-weight:600;color:var(--fg-default)}
+.bn-message a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.bn-message--error{border-color:var(--danger-line)}.bn-message--error .title{color:var(--danger-text)}
+.bn-message--success{border-color:var(--success-line)}.bn-message--success .title{color:var(--success-text)}
+/* Form fields */
+.bn-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bn-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bn-field--full{grid-column:1/-1}
+.bn-field > label,.bn-choice-group legend{font-family:var(--font-mono);font-size:14px;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;color:var(--fg-muted)}
+.bn-field .req{color:var(--accent-text)}
+.bn-input{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line-input);border-radius:var(--radius-xs);font:inherit;font-size:16px;color:var(--fg-default);background-color:var(--bg-raised);transition:border-color var(--dur-fast) var(--ease-out)}
 textarea.bn-input{padding:14px 16px;resize:vertical}
 select.bn-input{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238B919C' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;cursor:pointer}
+.bn-blue select.bn-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E")}
+.bn-input option{color:var(--bn-ink-900);background:var(--bn-white)}
+.bn-input::placeholder{color:var(--fg-muted);opacity:1}
 .bn-input:hover{border-color:var(--fg-body)}
 .bn-input:focus-visible{border-color:var(--focus-color);outline-offset:0}
-.bn-input.is-invalid{border-color:var(--bn-danger)}
-.bn-form .error{margin:0;font-size:14px;line-height:1.4;color:var(--danger-text)}
+.bn-input.is-invalid{border-color:var(--danger-line)}
+.bn-input:disabled{border-color:var(--line-default);background-color:var(--bg-subtle);color:var(--fg-muted);opacity:1;cursor:not-allowed}
+:is(.bn-field,.bn-choice-group) :is(.hint,.error){margin:0;font-size:14px;line-height:1.45;color:var(--fg-muted)}
+:is(.bn-field,.bn-choice-group) .error{color:var(--danger-text)}
+/* Checkbox and radio: native inputs, only the drawing is ours */
+.bn-choice{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.375;color:var(--fg-default);cursor:pointer}
+.bn-choice input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1px solid var(--line-input);border-radius:var(--radius-xs);background:var(--bg-raised) center/14px no-repeat;cursor:inherit;transition:border-color var(--dur-fast) var(--ease-out)}
+.bn-choice:hover input:enabled:not(:checked){border-color:var(--fg-body)}
+.bn-choice input:checked{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.bn-choice input[type=radio]{border-radius:50%}
+.bn-choice input[type=radio]:checked{border-width:7px;background:var(--bn-white)}
+.bn-choice:has(input:disabled){color:var(--fg-muted);cursor:not-allowed}
+.bn-choice input:disabled{border-color:var(--line-default);background-color:var(--bg-subtle)}
+.bn-choice input:disabled:checked{border-color:var(--fg-muted);background-color:var(--fg-muted)}
+.bn-choice input[type=radio]:disabled:checked{background:var(--bg-page)}
+.bn-choice-group{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:0;border:0}
+.bn-choice-group legend{margin-bottom:12px;padding:0}
+.bn-choice-group.is-invalid input:not(:checked){border-color:var(--danger-line)}
+@media (pointer:coarse){.bn-choice{padding-block:11px}.bn-choice-group{gap:0}.bn-choice-group legend{margin-bottom:4px}}
+@media (forced-colors:active){.bn-choice input{appearance:auto;-webkit-appearance:auto}}
+/* Contact form */
+.bn-form{display:flex;flex-direction:column;gap:20px}
 .bn-form .actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:8px}
+.bn-form .actions .bn-message{align-self:stretch}
 .bn-form .note{margin:0;font-size:14px;line-height:1.5;color:var(--fg-muted)}
 .bn-form .note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover){.bn-form .note a:hover{color:var(--fg-default)}}
@@ -314,7 +343,7 @@ select.bn-input{appearance:none;-webkit-appearance:none;padding-right:48px;backg
 .bn-contact-direct{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:var(--space-12)}
 .bn-contact-direct > a{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:500}
 .bn-contact-direct > .bn-live{margin-top:16px}
-@media (max-width:768px){.bn-form .grid{grid-template-columns:1fr}.bn-form .actions{align-items:stretch}}
+@media (max-width:768px){.bn-field-grid{grid-template-columns:minmax(0,1fr)}.bn-form .actions{align-items:stretch}}
 /* Logo */
 .bn-logo{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--fg-default);text-decoration:none;cursor:pointer;white-space:nowrap}
 .bn-logo:hover{color:var(--fg-default)}

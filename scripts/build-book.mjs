@@ -24,10 +24,10 @@ const SECTIONS = [
   }],
   ['Interfejsy', {
     Foundations: ['Spacing scale', 'Radii + grid', 'States + motion', 'Iconography'],
-    'Components · Core': ['Logo', 'Button', 'Eyebrow', 'SectionHeader', 'PageHeader', 'Tag + TagList', 'CheckList', 'Stat', 'Segments + Counter', 'LiveBadge'],
+    'Components · Core': ['Logo', 'Button', 'Eyebrow', 'SectionHeader', 'PageHeader', 'Tag + TagList', 'CheckList', 'Stat', 'Segments + Counter', 'LiveBadge', 'Message'],
     'Components · Cards': ['ServiceCard', 'CooperationCard', 'CaseStudyCard'],
     'Components · Content': ['ArticleHeader', 'ArticleLayout', 'ArticleToc', 'ArticleImage', 'PullQuote', 'ChallengeBlock', 'ProblemListItem + TextSeparator', 'Timeline + TimelineItem', 'Faq', 'Pagination'],
-    'Components · Forms': ['ContactForm'],
+    'Components · Forms': ['Field', 'Checkbox + Radio', 'ContactForm'],
   }],
 ];
 

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"Logo","sourcePath":"components/core/Logo/Logo.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"561155dc79da","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"bce11d69fe25","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/Logo/Logo.jsx":"63ecd859c8d9","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"7e21a0103b1e","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/ContactForm/ContactForm.jsx":"ce72289c1e4a"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"BroniszewskiDesignSystem_db82bc","components":[{"name":"CaseStudyCard","sourcePath":"components/cards/CaseStudyCard/CaseStudyCard.jsx"},{"name":"CooperationCard","sourcePath":"components/cards/CooperationCard/CooperationCard.jsx"},{"name":"ServiceCard","sourcePath":"components/cards/ServiceCard/ServiceCard.jsx"},{"name":"ArticleHeader","sourcePath":"components/content/ArticleHeader/ArticleHeader.jsx"},{"name":"ArticleImage","sourcePath":"components/content/ArticleImage/ArticleImage.jsx"},{"name":"ArticleLayout","sourcePath":"components/content/ArticleLayout/ArticleLayout.jsx"},{"name":"ArticleToc","sourcePath":"components/content/ArticleToc/ArticleToc.jsx"},{"name":"ChallengeBlock","sourcePath":"components/content/ChallengeBlock/ChallengeBlock.jsx"},{"name":"Faq","sourcePath":"components/content/Faq/Faq.jsx"},{"name":"Pagination","sourcePath":"components/content/Pagination/Pagination.jsx"},{"name":"ProblemListItem","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"TextSeparator","sourcePath":"components/content/ProblemListItem/ProblemListItem.jsx"},{"name":"PullQuote","sourcePath":"components/content/PullQuote/PullQuote.jsx"},{"name":"TimelineItem","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Timeline","sourcePath":"components/content/TimelineItem/TimelineItem.jsx"},{"name":"Button","sourcePath":"components/core/Button/Button.jsx"},{"name":"CheckList","sourcePath":"components/core/CheckList/CheckList.jsx"},{"name":"Eyebrow","sourcePath":"components/core/Eyebrow/Eyebrow.jsx"},{"name":"LiveBadge","sourcePath":"components/core/LiveBadge/LiveBadge.jsx"},{"name":"Logo","sourcePath":"components/core/Logo/Logo.jsx"},{"name":"Message","sourcePath":"components/core/Message/Message.jsx"},{"name":"PageHeader","sourcePath":"components/core/PageHeader/PageHeader.jsx"},{"name":"SectionHeader","sourcePath":"components/core/SectionHeader/SectionHeader.jsx"},{"name":"Segments","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Counter","sourcePath":"components/core/Segments/Segments.jsx"},{"name":"Stat","sourcePath":"components/core/Stat/Stat.jsx"},{"name":"Tag","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Choice/Choice.jsx"},{"name":"Radio","sourcePath":"components/forms/Choice/Choice.jsx"},{"name":"ChoiceGroup","sourcePath":"components/forms/Choice/Choice.jsx"},{"name":"ContactForm","sourcePath":"components/forms/ContactForm/ContactForm.jsx"},{"name":"Field","sourcePath":"components/forms/Field/Field.jsx"}],"sourceHashes":{"components/cards/CaseStudyCard/CaseStudyCard.jsx":"689ffca15512","components/cards/CooperationCard/CooperationCard.jsx":"8e86f50c5b6d","components/cards/ServiceCard/ServiceCard.jsx":"aea63aaf1f01","components/content/ArticleHeader/ArticleHeader.jsx":"99ba36457b22","components/content/ArticleImage/ArticleImage.jsx":"1d36790ed362","components/content/ArticleLayout/ArticleLayout.jsx":"8d4dd2f9fa03","components/content/ArticleToc/ArticleToc.jsx":"2a3b50feaf7d","components/content/ChallengeBlock/ChallengeBlock.jsx":"5b7cce543d6a","components/content/Faq/Faq.jsx":"2f15dd3c3148","components/content/Pagination/Pagination.jsx":"561155dc79da","components/content/ProblemListItem/ProblemListItem.jsx":"7b600462d885","components/content/PullQuote/PullQuote.jsx":"85e6b3c6de24","components/content/TimelineItem/TimelineItem.jsx":"1dc826ee1b5a","components/core/Button/Button.jsx":"bce11d69fe25","components/core/CheckList/CheckList.jsx":"2fe1eea8d852","components/core/Eyebrow/Eyebrow.jsx":"be11d8da1607","components/core/LiveBadge/LiveBadge.jsx":"cd5b0ea8abb0","components/core/Logo/Logo.jsx":"63ecd859c8d9","components/core/Message/Message.jsx":"0b9c47772760","components/core/PageHeader/PageHeader.jsx":"7f4f1b74b502","components/core/SectionHeader/SectionHeader.jsx":"2b70d4176675","components/core/Segments/Segments.jsx":"7e21a0103b1e","components/core/Stat/Stat.jsx":"8355c3d12afe","components/core/Tag/Tag.jsx":"93687b7bd5aa","components/forms/Choice/Choice.jsx":"d0e794cd04cf","components/forms/ContactForm/ContactForm.jsx":"70e581f7c34c","components/forms/Field/Field.jsx":"eb562a3bb3d2"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -570,6 +570,26 @@ function Logo({
 Object.assign(__ds_scope, { Logo });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Logo/Logo.jsx", error: String((e && e.message) || e) }); }
 
+// components/core/Message/Message.jsx
+try { (() => {
+function Message({
+  tone = 'info',
+  title,
+  children,
+  className
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: ['bn-message', tone !== 'info' && 'bn-message--' + tone, className].filter(Boolean).join(' '),
+    role: tone === 'error' ? 'alert' : 'status'
+  }, title && /*#__PURE__*/React.createElement("p", {
+    className: "title"
+  }, title), children && /*#__PURE__*/React.createElement("div", {
+    className: "text"
+  }, children));
+}
+Object.assign(__ds_scope, { Message });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/Message/Message.jsx", error: String((e && e.message) || e) }); }
+
 // components/core/SectionHeader/SectionHeader.jsx
 try { (() => {
 const withDot = t => typeof t === 'string' && t.endsWith('.') ? /*#__PURE__*/React.createElement(React.Fragment, null, t.slice(0, -1), /*#__PURE__*/React.createElement("span", {
@@ -779,6 +799,105 @@ function PageHeader({
 Object.assign(__ds_scope, { PageHeader });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/core/PageHeader/PageHeader.jsx", error: String((e && e.message) || e) }); }
 
+// components/forms/Choice/Choice.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function Choice({
+  type,
+  label,
+  className,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("label", {
+    className: ['bn-choice', className].filter(Boolean).join(' ')
+  }, /*#__PURE__*/React.createElement("input", _extends({}, rest, {
+    type: type
+  })), /*#__PURE__*/React.createElement("span", null, label));
+}
+function Checkbox(props) {
+  return /*#__PURE__*/React.createElement(Choice, _extends({}, props, {
+    type: "checkbox"
+  }));
+}
+function Radio(props) {
+  return /*#__PURE__*/React.createElement(Choice, _extends({}, props, {
+    type: "radio"
+  }));
+}
+function ChoiceGroup({
+  legend,
+  hint,
+  error,
+  children,
+  className
+}) {
+  const id = React.useId();
+  const note = error || hint;
+  return /*#__PURE__*/React.createElement("fieldset", {
+    className: ['bn-choice-group', error && 'is-invalid', className].filter(Boolean).join(' '),
+    "aria-describedby": note ? id : undefined
+  }, /*#__PURE__*/React.createElement("legend", null, legend), children, note && /*#__PURE__*/React.createElement("p", {
+    className: error ? 'error' : 'hint',
+    id: id
+  }, note));
+}
+Object.assign(__ds_scope, { Checkbox, Radio, ChoiceGroup });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Choice/Choice.jsx", error: String((e && e.message) || e) }); }
+
+// components/forms/Field/Field.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+// Label, control, then the error or the hint. Other props (value, onChange, autoComplete, rows...) go to the control.
+function Field({
+  label,
+  hint,
+  error,
+  options,
+  placeholder,
+  multiline = false,
+  full = false,
+  required,
+  id,
+  className,
+  ...rest
+}) {
+  const auto = React.useId();
+  const fieldId = id || auto;
+  const note = error || hint;
+  const control = {
+    ...rest,
+    id: fieldId,
+    required,
+    className: 'bn-input' + (error ? ' is-invalid' : ''),
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': note ? fieldId + '-note' : undefined
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: ['bn-field', full && 'bn-field--full', className].filter(Boolean).join(' ')
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: fieldId
+  }, label, required && /*#__PURE__*/React.createElement("span", {
+    className: "req",
+    "aria-hidden": "true"
+  }, " *")), options ? /*#__PURE__*/React.createElement("select", control, placeholder && /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, placeholder), options.map(o => /*#__PURE__*/React.createElement("option", {
+    key: o,
+    value: o
+  }, o))) : multiline ? /*#__PURE__*/React.createElement("textarea", _extends({
+    rows: 5,
+    placeholder: placeholder
+  }, control)) : /*#__PURE__*/React.createElement("input", _extends({
+    type: "text",
+    placeholder: placeholder
+  }, control)), note && /*#__PURE__*/React.createElement("p", {
+    className: error ? 'error' : 'hint',
+    id: fieldId + '-note'
+  }, note));
+}
+Object.assign(__ds_scope, { Field });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/forms/Field/Field.jsx", error: String((e && e.message) || e) }); }
+
 // components/forms/ContactForm/ContactForm.jsx
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
@@ -794,7 +913,7 @@ const FIELDS = [{
   autoComplete: 'organization'
 }, {
   id: 'email',
-  label: 'Email',
+  label: 'E-mail',
   required: true,
   type: 'email',
   autoComplete: 'email'
@@ -808,13 +927,15 @@ const FIELDS = [{
   label: 'Wielkość zespołu IT',
   required: true,
   full: true,
-  options: ['do 10 osób', '10–30 osób', '30–80 osób', 'ponad 80 osób']
+  placeholder: 'Wybierz…',
+  options: ['do 10 osób', '10-30 osób', '30-80 osób', 'ponad 80 osób']
 }, {
   id: 'description',
   label: 'Opis wyzwania',
   required: true,
   full: true,
-  multiline: true
+  multiline: true,
+  rows: 8
 }];
 const EMPTY = Object.fromEntries(FIELDS.map(f => [f.id, '']));
 function validate(v) {
@@ -828,12 +949,14 @@ function validate(v) {
 function ContactForm({
   onSubmit,
   submitLabel = 'Wyślij zapytanie',
-  privacyHref
+  privacyHref,
+  contactEmail
 }) {
   const [v, setV] = React.useState(EMPTY);
   const [errs, setErrs] = React.useState({});
   const [tried, setTried] = React.useState(false);
-  const [sent, setSent] = React.useState(false);
+  // idle -> sending -> sent, or failed; from failed the user sends again
+  const [status, setStatus] = React.useState('idle');
   const form = React.useRef(null);
   const done = React.useRef(null);
   // After the first submit, errors follow the input so a fixed field clears at once.
@@ -845,8 +968,9 @@ function ContactForm({
     setV(next);
     if (tried) setErrs(validate(next));
   };
-  const submit = e => {
+  const submit = async e => {
     e.preventDefault();
+    if (status === 'sending') return;
     const found = validate(v);
     setTried(true);
     setErrs(found);
@@ -861,11 +985,18 @@ function ContactForm({
       });
       return;
     }
-    onSubmit && onSubmit(v);
-    setSent(true);
+    setStatus('sending');
+    try {
+      if (onSubmit) await onSubmit(v);
+      setStatus('sent');
+    } catch (err) {
+      console.error(err);
+      setStatus('failed');
+    }
   };
+  // The button was disabled while sending and lost focus, so each result puts focus back where the user continues.
   React.useEffect(() => {
-    if (sent && done.current) {
+    if (status === 'sent') {
       done.current.focus({
         preventScroll: true
       });
@@ -873,8 +1004,11 @@ function ContactForm({
         block: 'center'
       });
     }
-  }, [sent]);
-  if (sent) {
+    if (status === 'failed') form.current.querySelector('[type=submit]').focus({
+      preventScroll: true
+    });
+  }, [status]);
+  if (status === 'sent') {
     return /*#__PURE__*/React.createElement("div", {
       className: "bn-form-done",
       ref: done,
@@ -886,52 +1020,18 @@ function ContactForm({
       className: "text"
     }, "Odezw\u0119 si\u0119 w ci\u0105gu jednego dnia roboczego z propozycj\u0105 terminu rozmowy."), /*#__PURE__*/React.createElement(__ds_scope.Button, {
       as: "button",
-      type: "button",
       variant: "link",
       onClick: () => {
         setV(EMPTY);
         setErrs({});
         setTried(false);
-        setSent(false);
+        setStatus('idle');
       }
     }, "Wy\u015Blij kolejne zapytanie"));
   }
   const count = Object.keys(errs).length;
-  const field = f => {
-    const id = 'cf-' + f.id,
-      err = errs[f.id];
-    const common = {
-      id,
-      className: 'bn-input' + (err ? ' is-invalid' : ''),
-      value: v[f.id],
-      onChange: set(f.id),
-      required: f.required,
-      'aria-invalid': err ? 'true' : undefined,
-      'aria-describedby': err ? id + '-err' : undefined
-    };
-    return /*#__PURE__*/React.createElement("div", {
-      key: f.id,
-      className: 'group' + (f.full ? ' full' : '')
-    }, /*#__PURE__*/React.createElement("label", {
-      htmlFor: id
-    }, f.label, f.required && /*#__PURE__*/React.createElement("span", {
-      className: "req",
-      "aria-hidden": "true"
-    }, " *")), f.options ? /*#__PURE__*/React.createElement("select", common, /*#__PURE__*/React.createElement("option", {
-      value: ""
-    }, "Wybierz\u2026"), f.options.map(o => /*#__PURE__*/React.createElement("option", {
-      key: o,
-      value: o
-    }, o))) : f.multiline ? /*#__PURE__*/React.createElement("textarea", _extends({}, common, {
-      rows: 8
-    })) : /*#__PURE__*/React.createElement("input", _extends({}, common, {
-      type: f.type || 'text',
-      autoComplete: f.autoComplete
-    })), err && /*#__PURE__*/React.createElement("p", {
-      className: "error",
-      id: id + '-err'
-    }, err));
-  };
+  const sending = status === 'sending';
+  const failed = status === 'failed';
   return /*#__PURE__*/React.createElement("form", {
     className: "bn-form",
     noValidate: true,
@@ -941,15 +1041,31 @@ function ContactForm({
     className: "bn-sr-only",
     role: "status",
     "aria-live": "polite"
-  }, count ? count === 1 ? 'Popraw jedno pole.' : 'Popraw ' + count + (count < 5 ? ' pola.' : ' pól.') : ''), /*#__PURE__*/React.createElement("div", {
-    className: "grid"
-  }, FIELDS.filter(f => !f.multiline).map(field)), FIELDS.filter(f => f.multiline).map(field), /*#__PURE__*/React.createElement("div", {
+  }, sending ? 'Wysyłam wiadomość.' : count ? count === 1 ? 'Popraw jedno pole.' : 'Popraw ' + count + (count < 5 ? ' pola.' : ' pól.') : ''), /*#__PURE__*/React.createElement("div", {
+    className: "bn-field-grid"
+  }, FIELDS.map(({
+    id,
+    ...f
+  }) => /*#__PURE__*/React.createElement(__ds_scope.Field, _extends({
+    key: id
+  }, f, {
+    id: 'cf-' + id,
+    value: v[id],
+    onChange: set(id),
+    error: errs[id]
+  })))), /*#__PURE__*/React.createElement("div", {
     className: "actions"
-  }, /*#__PURE__*/React.createElement(__ds_scope.Button, {
+  }, failed && /*#__PURE__*/React.createElement(__ds_scope.Message, {
+    tone: "error",
+    title: "Nie uda\u0142o si\u0119 wys\u0142a\u0107 wiadomo\u015Bci."
+  }, "Tekst zosta\u0142 w formularzu. Spr\xF3buj ponownie", contactEmail ? /*#__PURE__*/React.createElement(React.Fragment, null, " albo napisz na ", /*#__PURE__*/React.createElement("a", {
+    href: 'mailto:' + contactEmail
+  }, contactEmail)) : ' za chwilę', "."), /*#__PURE__*/React.createElement(__ds_scope.Button, {
     as: "button",
     type: "submit",
-    arrow: true
-  }, submitLabel), /*#__PURE__*/React.createElement("p", {
+    arrow: !sending,
+    disabled: sending
+  }, sending ? 'Wysyłam…' : failed ? 'Wyślij ponownie' : submitLabel), /*#__PURE__*/React.createElement("p", {
     className: "note"
   }, "Dane z formularza wykorzystam tylko do odpowiedzi na zapytanie.", privacyHref && /*#__PURE__*/React.createElement(React.Fragment, null, " ", /*#__PURE__*/React.createElement("a", {
     href: privacyHref
@@ -998,6 +1114,8 @@ __ds_ns.LiveBadge = __ds_scope.LiveBadge;
 
 __ds_ns.Logo = __ds_scope.Logo;
 
+__ds_ns.Message = __ds_scope.Message;
+
 __ds_ns.PageHeader = __ds_scope.PageHeader;
 
 __ds_ns.SectionHeader = __ds_scope.SectionHeader;
@@ -1012,6 +1130,14 @@ __ds_ns.Tag = __ds_scope.Tag;
 
 __ds_ns.TagList = __ds_scope.TagList;
 
+__ds_ns.Checkbox = __ds_scope.Checkbox;
+
+__ds_ns.Radio = __ds_scope.Radio;
+
+__ds_ns.ChoiceGroup = __ds_scope.ChoiceGroup;
+
 __ds_ns.ContactForm = __ds_scope.ContactForm;
+
+__ds_ns.Field = __ds_scope.Field;
 
 })();
