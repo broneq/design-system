@@ -1,6 +1,6 @@
 ---
 name: broniszewski-design
-description: Use this skill to generate well-branded interfaces and assets for Broniszewski.net (Przemysław Broniszewski — architect helping dev teams bring AI into the SDLC; v2 dark-first technical identity), either for production or throwaway prototypes/mocks/etc. Contains design guidelines, colors, type, fonts, components, a website UI kit and templates for slides, LinkedIn posts/carousels/banner and PDF offers.
+description: Use this skill to generate well-branded interfaces and assets for Broniszewski.net (Przemysław Broniszewski — architect helping dev teams bring AI into the SDLC; v2 dark-first technical identity), either for production or throwaway prototypes/mocks/etc. Contains design guidelines, colors, type, fonts, components and templates for slides, LinkedIn posts/carousels/banner and PDF offers.
 user-invocable: true
 ---
 

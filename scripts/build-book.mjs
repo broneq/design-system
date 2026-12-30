@@ -11,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TARGET = 'index.html';
 
 // Groups in the order Claude Design lists them; unknown groups follow alphabetically.
-const GROUP_ORDER = ['Templates', 'Brand', 'Colors', 'Type', 'Spacing', 'Components · Core', 'Components · Cards', 'Components · Content', 'Components · Forms', 'Components · Layout', 'Website'];
+const GROUP_ORDER = ['Templates', 'Brand', 'Colors', 'Type', 'Spacing', 'Components · Core', 'Components · Cards', 'Components · Content', 'Components · Forms', 'Components · Layout'];
 
 const attrs = (line) => Object.fromEntries([...line.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 

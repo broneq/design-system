@@ -1,6 +1,6 @@
 # Broniszewski. — design system v2
 
-Personal brand system for **Przemysław Broniszewski** — architect helping software teams redesign their process and bring AI into the SDLC. Used for the website, slide decks / workshops, PDF offers and LinkedIn (single posts, carousels, banner).
+Personal brand system for **Przemysław Broniszewski** — architect helping software teams redesign their process and bring AI into the SDLC. Used for LinkedIn (single posts, carousels, banner), slide decks / workshops, PDF offers and interfaces built from the components.
 
 v2 (2026) replaces the v1 system extracted from `broneq/personal-website`. The blue stays; everything around it is modernised: dark-first, technical, editorial type.
 
@@ -47,7 +47,6 @@ Layout: Header, Logo, Hero, FinalCTA, Footer.
 - `guidelines/` — foundation cards (colors, type, spacing, brand)
 - `assets/favicon/` - favicon set ("B." on an ink tile): `favicon.svg` snapped to the 32 px grid (retina tabs, mark centred), `favicon.ico` snapped to the 16 px grid (1x), `apple-touch-icon.png`, maskable `icon-192/512.png`, `site.webmanifest`. Head tags on the Favicon card in `guidelines/`.
 - `templates/` — slides, LinkedIn post (20 layouts, 4:5 and 1:1), carousel (10 slides) and banner, PDF offer
-- `ui_kits/website/` — website screens
 
 ## Caveats
 - Fonts load from Google Fonts (Archivo, Geist, JetBrains Mono); self-host for production.

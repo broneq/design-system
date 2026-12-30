@@ -3,7 +3,7 @@ This repository holds two kinds of material under different terms.
 1. Code - MIT License
 
 Applies to the source code: CSS (tokens/, styles.css), JavaScript and JSX
-(components/, ui_kits/, templates/**/*.js, scripts/, skills/), and the HTML
+(components/, templates/**/*.js, scripts/, skills/), and the HTML
 structure of cards and templates.
 
 Copyright (c) 2026 Przemysław Broniszewski
@@ -33,7 +33,7 @@ Copyright (c) 2026 Przemysław Broniszewski. All rights reserved.
 Not covered by the MIT License: the name "Przemysław Broniszewski", the
 "Broniszewski." wordmark and the favicon (assets/favicon/), portraits and
 other images (assets/images/, templates/**/img/, thumbnail files), and the
-written copy in the cards, templates and UI kit. You may look at them to learn
+written copy in the cards and templates. You may look at them to learn
 from this design system. You may not use them to present work as mine or as
 endorsed by me.
 

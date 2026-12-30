@@ -16,7 +16,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/README.md` in full before you design anything. It is
 | Tokens (color, type, spacing, radii, motion) | `${CLAUDE_PLUGIN_ROOT}/tokens/*.css`, entry point `${CLAUDE_PLUGIN_ROOT}/styles.css` |
 | A component | `${CLAUDE_PLUGIN_ROOT}/components/<group>/<Name>/`: `.d.ts` (props), `.jsx` (markup and classes), `.prompt.md` (usage), `.card.html` (rendered variants) |
 | Foundation rules with examples | `${CLAUDE_PLUGIN_ROOT}/guidelines/*.html` |
-| Whole pages composed from components | `${CLAUDE_PLUGIN_ROOT}/ui_kits/website/*.jsx` and its `README.md` |
 | Slides, PDF offer | `${CLAUDE_PLUGIN_ROOT}/templates/slides/Slides.dc.html`, `${CLAUDE_PLUGIN_ROOT}/templates/offer-pdf/OfferPdf.dc.html` |
 
 When `.prompt.md` disagrees with `.d.ts` or `.jsx`, the code wins.
