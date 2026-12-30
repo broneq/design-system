@@ -37,18 +37,20 @@ node "$R" render <template> <slides.html> [--out <base>] [--pdf|--no-pdf]
    - architecture: 10 Rysunek techniczny
    - poll: 11 Ankieta; event: 13 Wydarzenie; definition: 15 Słownik; data: 17 Wykres
 3. Print the layout with `layout` and save it in the user's project, next to the post (for example `posts/<slug>/graphic.html`). A carousel file holds one slide element per slide, in order.
-4. Edit only text, the inline `--h` / `--t` sizes, list items and image `src`. Keep every class. Keep the footer wordmark `Broniszewski<span class="lp-pd">.</span>` and add nothing next to it: no address, no tagline.
+4. Edit only text, the inline `--h` / `--t` sizes, list items and image `src`. Keep every class. Keep the footer wordmark `Broniszewski<span class="lp-pd">.</span>`. The other side may hold one short note (`lp-lbl` or `lp-src`: "Link w komentarzu", a source, the reading time); delete that `<span>` when there is nothing to say. No address, no tagline. A logo left alone moves to the left edge, as in the other layouts.
 5. Render, then look at every PNG with the Read tool. Fix and re-render until it is clean. Exit code 2 plus a `warning:` line means text sticks out of the frame: shorten the text or lower `--h` / `--t`. The check does not catch text that fits but looks cramped, so still look.
 6. Report the output paths. For a carousel, the PDF is the file to upload.
 
 ## Brand rules that apply to the text
 
-The full rules are in `${CLAUDE_PLUGIN_ROOT}/README.md` (Content fundamentals). The short version:
+The full rules are in `${CLAUDE_PLUGIN_ROOT}/README.md` (Voice, Motifs). The short version:
 
 - Polish, first person singular ("Pomagam", "Zaczynam"), reader as "Ty" or "Wasz zespół". Never "my".
+- Layout 16 has no headline. It needs 4-5 short paragraphs, one of them in `<mark>`; with less text choose 01.
+- Missing facts (end time, seats, sign-up address, a source) are never invented. Ask, or delete the row and tell the user. An event in another year gets the year in the date line.
 - Headlines end with the blue period `<span class="lp-pd">.</span>` (or `?` in the same span). Sentence case, no exclamation marks, no emoji, no hype words.
 - The texts in the templates are examples. Replace all of them: labels, numbers, names, dates and sources.
-- The blocks (`<span class="lp-sl"></span>`) open the main label, once per graphic and on every carousel slide. Not in the footer, on right-hand labels or in lists. Never type `//` instead.
+- The blocks (`<span class="lp-sl"></span>`) open the main label, once per graphic and on every carousel slide. Layouts 05 and 16 have no main label, so no blocks. Not in the footer, on right-hand labels or in lists. Never type `//` instead.
 - Numbers only when they carry proof, with the source and sample size. Invented numbers are labelled "Dane przykładowe" and are not published.
 - Blue is the only accent. Mark one thing per graphic with it (`lp-on`): the current step, the row that matters, the better value. The small square `lp-dot` goes with that one row. No round dots.
 - No slogans built on a contrast with a punchline ("X robi agent, Y robi człowiek"). Say what happened, to whom, with what result.

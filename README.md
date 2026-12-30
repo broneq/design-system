@@ -54,7 +54,7 @@ The tone changes with the situation:
 - Slides, 1920px wide: text at least 36px, labels at least 28px.
 
 ## Motifs
-- **Slanted blocks** (`.bn-blocks`) open the main label. Once per graphic, and on every slide of a carousel or a deck. Not in the footer, not in lists, not as an icon. The label names the kind of content ("Case study", "Ćwiczenie 01") and does not repeat the headline.
+- **Slanted blocks** (`.bn-blocks`) open the main label. Once per graphic, and on every slide of a carousel or a deck. Post layouts without a main label (05 Przed i po, 16 Notatka tekstowa) have none. Not in the footer, not in lists, not as an icon. The label names the kind of content ("Case study", "Ćwiczenie 01") and does not repeat the headline.
 - **Bar** (`.bn-bar`) above a headline that stands alone on the surface, aligned left. In its place always, never moved or recoloured.
 - **Period** closes the logo and headlines. The same square marks the one highlighted row in a list. No round dots.
 - **Progress bar** only where there is a sequence: carousel, deck, timeline, process.
@@ -67,7 +67,7 @@ The tone changes with the situation:
 - Icons belong to the components only (Font Awesome solid in `.bn-icon-box`). Materials do not use icons.
 
 ## Materials
-- **LinkedIn post** 1080x1350, or 1080x1080 for posts with several images: 17 layouts. The footer holds the logo alone.
+- **LinkedIn post** 1080x1350, or 1080x1080 for posts with several images: 17 layouts. The footer holds the logo and at most one short note: where the link is, a source or the reading time. No address, no tagline.
 - **Carousel** 1080x1350, 6-10 slides, exported to PDF. `broniszewski.net` appears on the last slide only.
 - **Banner** 1584x396: the text starts at x = 724px, because the profile photo covers the left side. Headline at least 80px.
 - **Slides** 1920x1080, 11 slides, sent as a PDF. Dark slides open, divide and show code; light ones carry content; blue is for the exercise, "O mnie" and the closing.

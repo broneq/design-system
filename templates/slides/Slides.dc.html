@@ -31,7 +31,10 @@
 .sl--paper .sl-count{--count:var(--bn-ink-900)}
 .sl--ink .sl-count{--count:#fff}
 .sl-count::after{counter-reset:n var(--n);content:' / ' counter(n,decimal-leading-zero)}
-.sl-seg{--w:calc((100% + 12px) / var(--n));position:absolute;left:96px;right:96px;bottom:64px;height:8px;background:linear-gradient(90deg,transparent calc(100% - 12px),var(--bg) 0) 0 0/var(--w) 100%,linear-gradient(90deg,var(--done) calc(var(--w) * (var(--i) - 1) - 6px),var(--on) 0 calc(var(--w) * var(--i) - 6px),var(--off) 0)}
+.sl-seg{--w:calc((100% + 12px) / var(--n));position:absolute;left:96px;right:96px;bottom:64px;height:8px;background:linear-gradient(90deg,var(--off) calc(100% - 12px),transparent 0) 0 0/var(--w) 100%}
+.sl-seg::before,.sl-seg::after{content:"";position:absolute;top:0;bottom:0;left:0}
+.sl-seg::before{width:calc(var(--w) * (var(--i) - 1) - 12px);background:linear-gradient(90deg,var(--done) calc(100% - 12px),transparent 0) 0 0/calc((100% + 12px) / max(var(--i) - 1,1)) 100%}
+.sl-seg::after{left:calc(var(--w) * (var(--i) - 1));width:calc(var(--w) - 12px);background:var(--on)}
 /* Half-width progress where the full one would run into a photo or a second colour */
 .sl-seg--half{right:1056px}
 
@@ -47,6 +50,7 @@
 .sl-cols{display:grid;grid-template-columns:var(--cols,680px 1fr);gap:var(--gap,120px);align-items:start}
 .sl-list{border-top:3px solid var(--rule)}
 .sl-list li{display:grid;grid-template-columns:var(--key,90px) 1fr;align-items:baseline;padding:36px 0;border-bottom:1px solid var(--line)}
+.sl-list--plain li{display:block}
 .sl-key{font-family:var(--font-mono);font-size:32px;color:var(--mark)}
 .sl-list p{margin-top:8px;color:var(--body)}
 
@@ -135,11 +139,11 @@
 <div class="sl-main sl-cols">
 <div><p class="sl-lbl"><span class="bn-blocks"></span> Diagnoza</p>
 <h2 style="--h:104px">Trzy wąskie gardła<span class="sl-dot">.</span></h2></div>
-<ol class="sl-list">
-<li><span class="sl-key">01</span><div><h3>Kolejka do review</h3><p>PR czeka średnio 2&nbsp;dni na pierwszego recenzenta.</p></div></li>
-<li><span class="sl-key">02</span><div><h3>Niejasne wymagania</h3><p>Połowa poprawek wynika z&nbsp;tego, co nie trafiło do ticketu.</p></div></li>
-<li><span class="sl-key">03</span><div><h3>Ręczne testy regresji</h3><p>Te same scenariusze blokują wydanie w&nbsp;każdym sprincie.</p></div></li>
-</ol>
+<ul class="sl-list sl-list--plain">
+<li><div><h3>Kolejka do review</h3><p>PR czeka średnio 2&nbsp;dni na pierwszego recenzenta.</p></div></li>
+<li><div><h3>Niejasne wymagania</h3><p>Połowa poprawek wynika z&nbsp;tego, co nie trafiło do ticketu.</p></div></li>
+<li><div><h3>Ręczne testy regresji</h3><p>Te same scenariusze blokują wydanie w&nbsp;każdym sprincie.</p></div></li>
+</ul>
 </div>
 <i class="sl-seg"></i>
 </section>
